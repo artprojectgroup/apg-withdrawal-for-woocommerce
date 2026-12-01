@@ -52,6 +52,8 @@ You can learn more about **APG Withdrawal for WooCommerce** on our [official web
 
 You can also read the [full documentation](https://artprojectgroup.com/documentation/apg-withdrawal-for-woocommerce), with every setting explained one by one.
 
+Or try it right now in the [live demo](https://demos.artprojectgroup.com/apg-withdrawal-for-woocommerce/): a complete WordPress that opens in your own browser, with the plugin already installed and set up.
+
 == Installation ==
 1. Install the plugin in one of the following ways:
  * Upload the `apg-withdrawal-for-woocommerce` folder to the `/wp-content/plugins/` directory via FTP.

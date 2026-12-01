@@ -60,6 +60,8 @@ Puedes obtener más información sobre **APG Desistimiento para WooCommerce** en
 
 Tienes la [documentación completa](https://artprojectgroup.es/documentacion/apg-desistimiento-para-woocommerce), con cada ajuste explicado uno a uno.
 
+Y puedes probarlo ya en la [demo](https://demos.artprojectgroup.es/apg-withdrawal-for-woocommerce/): un WordPress completo que se abre en tu propio navegador, con el plugin ya instalado y configurado.
+
 ## Instalación
 1. Instala el plugin de una de estas formas:
  * Sube la carpeta `apg-withdrawal-for-woocommerce` al directorio `/wp-content/plugins/` vía FTP.
