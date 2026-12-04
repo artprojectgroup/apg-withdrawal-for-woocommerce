@@ -161,7 +161,7 @@ function apg_withdrawal_process_termination_data( $data ) {
 	$details   = isset( $data['details'] ) ? sanitize_textarea_field( $data['details'] ) : '';
 	$settings  = apg_withdrawal_get_settings();
 
-	if ( apg_withdrawal_is_rate_limited( $email, 'termination' ) ) {
+	if ( apg_withdrawal_is_rate_limited( $order_ref, 'termination' ) ) {
 		return 'throttle';
 	}
 
@@ -272,8 +272,8 @@ function apg_withdrawal_process_termination_data( $data ) {
 		update_post_meta( $post_id, '_apg_withdrawal_phone', $phone );
 	}
 
-	if ( '1' === (string) $settings['store_ip'] && class_exists( 'WC_Geolocation' ) ) {
-		update_post_meta( $post_id, '_apg_withdrawal_ip', WC_Geolocation::get_ip_address() );
+	if ( '1' === (string) $settings['store_ip'] ) {
+		update_post_meta( $post_id, '_apg_withdrawal_ip', apg_withdrawal_get_client_ip() );
 	}
 
 	if ( '1' === (string) $settings['store_user_agent'] ) {
@@ -300,9 +300,19 @@ function apg_withdrawal_process_termination_data( $data ) {
 
 	apg_withdrawal_add_termination_order_note( $validation['order'], $post_id, $effective, $details );
 
+	// Como en el desistimiento: el acuse va a la dirección del pedido, no a la
+	// que se escribió, para que nadie use la tienda como relé de correo.
+	$destino = is_callable( array( $validation['order'], 'get_billing_email' ) )
+		? (string) $validation['order']->get_billing_email()
+		: '';
+
+	if ( '' === $destino || ! is_email( $destino ) ) {
+		$destino = $email;
+	}
+
 	$delivery = apg_withdrawal_send_with_delivery_capture(
-		function () use ( $email, $name, $order_ref, $post_id, $declared_at, $effective, $phone ) {
-			apg_withdrawal_send_termination_customer_email( $email, $name, $order_ref, $post_id, $declared_at, $effective, $phone );
+		function () use ( $destino, $name, $order_ref, $post_id, $declared_at, $effective, $phone ) {
+			apg_withdrawal_send_termination_customer_email( $destino, $name, $order_ref, $post_id, $declared_at, $effective, $phone );
 		}
 	);
 	update_post_meta( $post_id, '_apg_withdrawal_initial_email_delivery', $delivery );
@@ -367,7 +377,8 @@ function apg_withdrawal_add_termination_order_note( $order, $post_id, $effective
 			sprintf(
 				/* translators: %s free text written by the customer. */
 				__( 'Termination details: %s', 'apg-withdrawal-for-woocommerce' ),
-				$details
+				// La imprime WooCommerce con `wp_kses_post()`: se escapa al componerla.
+				esc_html( $details )
 			)
 		);
 	}

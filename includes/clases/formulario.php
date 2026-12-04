@@ -84,9 +84,9 @@ function apg_withdrawal_get_current_form_url() {
 function apg_withdrawal_get_request_value( $key, $sanitize_callback = 'sanitize_text_field', $default = '' ) {
 	$value = $default;
 
-	if ( isset( $_POST[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only pre-fill; submission verified by nonce in procesador.php
+	if ( isset( $_POST[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only pre-fill; submission verified by nonce in procesador.php:641 and formulario.php:512
 		$value = wp_unslash( $_POST[ $key ] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only pre-fill
-	} elseif ( isset( $_GET[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only pre-fill; submission verified by nonce in procesador.php
+	} elseif ( isset( $_GET[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only pre-fill; submission verified by nonce in procesador.php:641 and formulario.php:512
 		$value = wp_unslash( $_GET[ $key ] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only pre-fill
 	}
 
@@ -103,9 +103,9 @@ function apg_withdrawal_get_request_value( $key, $sanitize_callback = 'sanitize_
 function apg_withdrawal_get_request_array( $key, $sanitize_callback = 'sanitize_text_field' ) {
 	$value = array();
 
-	if ( isset( $_POST[ $key ] ) && is_array( $_POST[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only pre-fill; submission verified by nonce in procesador.php
+	if ( isset( $_POST[ $key ] ) && is_array( $_POST[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only pre-fill; submission verified by nonce in procesador.php:641 and formulario.php:512
 		$value = wp_unslash( $_POST[ $key ] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only pre-fill
-	} elseif ( isset( $_GET[ $key ] ) && is_array( $_GET[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only pre-fill; submission verified by nonce in procesador.php
+	} elseif ( isset( $_GET[ $key ] ) && is_array( $_GET[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only pre-fill; submission verified by nonce in procesador.php:641 and formulario.php:512
 		$value = wp_unslash( $_GET[ $key ] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only pre-fill
 	}
 
@@ -819,7 +819,7 @@ function apg_withdrawal_ajax_get_order_items() {
 		wp_send_json_error( null, 400 );
 	}
 
-	if ( apg_withdrawal_is_rate_limited( $email, 'lookup' ) ) {
+	if ( apg_withdrawal_is_rate_limited( $order_id, 'lookup' ) ) {
 		wp_send_json_error( null, 429 );
 	}
 

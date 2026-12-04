@@ -228,7 +228,9 @@ add_action( 'wp_ajax_nopriv_apg_withdrawal_check_cart_waiver', 'apg_withdrawal_a
  */
 function apg_withdrawal_build_digital_waiver_log( $checked, $checkout_type ) {
 	$user_agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? substr( sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ), 0, 1024 ) : '';
-	$ip         = class_exists( 'WC_Geolocation' ) ? WC_Geolocation::get_ip_address() : ( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '' );
+	// Es prueba legal del consentimiento: sale del resolvedor del plugin, que
+	// sólo cree una cabecera de proxy si la conexión viene de un proxy declarado.
+	$ip         = apg_withdrawal_get_client_ip();
 	$label      = function_exists( 'apg_withdrawal_get_digital_waiver_label' ) ? apg_withdrawal_get_digital_waiver_label() : '';
 
 	return array(

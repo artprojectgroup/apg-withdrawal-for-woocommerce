@@ -10,53 +10,13 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Returns the client IP address used to key the rate limiter.
  *
- * Only `REMOTE_ADDR` is read by default, because it is the one value the caller
- * cannot choose: `X-Forwarded-For` and friends are claims the client sends, and
- * a limiter keyed on them is no limiter at all — a fresh header per request
- * lands in a fresh bucket every time. A site that genuinely sits behind a proxy
- * opts its own header in through `apg_withdrawal_trusted_proxy_headers`, which
- * is a statement about that site's infrastructure and cannot be made by the
- * visitor.
+ * Delegates to the plugin's single resolver, in `includes/clases/ip.php`: a
+ * second way of answering this question is a second way of getting it wrong.
  *
  * @return string Client IP, or empty string when none could be determined.
  */
-function apg_withdrawal_get_client_ip() {
-	$ip = '';
-
-	if ( ! empty( $_SERVER['REMOTE_ADDR'] ) ) {
-		$candidate = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) );
-		$ip        = filter_var( $candidate, FILTER_VALIDATE_IP ) ? $candidate : '';
-	}
-
-	/**
-	 * Filters the proxy headers the site trusts to carry the real client IP.
-	 *
-	 * Empty by default. Add e.g. `HTTP_CF_CONNECTING_IP` only when every request
-	 * reaching PHP is known to pass through that proxy, otherwise the header can
-	 * be forged and the rate limiter bypassed.
-	 *
-	 * @param array $headers `$_SERVER` keys to inspect, in order of preference.
-	 */
-	$trusted = (array) apply_filters( 'apg_withdrawal_trusted_proxy_headers', array() );
-
-	foreach ( $trusted as $header ) {
-		if ( empty( $_SERVER[ $header ] ) ) {
-			continue;
-		}
-
-		$value = sanitize_text_field( wp_unslash( $_SERVER[ $header ] ) );
-
-		if ( false !== strpos( $value, ',' ) ) {
-			$value = trim( strtok( $value, ',' ) );
-		}
-
-		if ( filter_var( $value, FILTER_VALIDATE_IP ) ) {
-			$ip = $value;
-			break;
-		}
-	}
-
-	return (string) apply_filters( 'apg_withdrawal_client_ip', $ip );
+function apg_withdrawal_get_client_ip_for_limit() {
+	return apg_withdrawal_get_client_ip();
 }
 
 /**
@@ -70,11 +30,12 @@ function apg_withdrawal_get_client_ip() {
  * submission do not eat each other's allowance while every step still has a
  * ceiling of its own.
  *
- * @param string $email  Customer email address used for keying.
- * @param string $bucket Counter to charge: 'submit', 'preview' or 'lookup'.
+ * @param string $subject Order reference the attempt acts on. Ignored when the
+ *                        visitor is logged in, because then their account keys it.
+ * @param string $bucket  Counter to charge: 'submit', 'preview' or 'lookup'.
  * @return bool True when the visitor has exceeded the limit.
  */
-function apg_withdrawal_is_rate_limited( $email, $bucket = 'submit' ) {
+function apg_withdrawal_is_rate_limited( $subject, $bucket = 'submit' ) {
 	$ip = apg_withdrawal_get_client_ip();
 	if ( '' === $ip ) {
 		return false;
@@ -87,14 +48,29 @@ function apg_withdrawal_is_rate_limited( $email, $bucket = 'submit' ) {
 		return false;
 	}
 
-	$key   = 'apg_wfw_rl_' . md5( sanitize_key( $bucket ) . '|' . $ip . '|' . strtolower( (string) $email ) );
+	/*
+	 * La clave no lleva el correo. Lo escribe quien envía el formulario, así que
+	 * bastaba con cambiarlo para estrenar cupo. Se usa lo que el visitante no
+	 * elige: su sesión, si la tiene, y si no el pedido sobre el que actúa.
+	 */
+	$sujeto = get_current_user_id() ? 'u' . get_current_user_id() : 'o' . sanitize_key( (string) $subject );
+
+	$key   = 'apg_wfw_rl_' . md5( sanitize_key( $bucket ) . '|' . $ip . '|' . $sujeto );
 	$count = (int) get_transient( $key );
 
-	if ( $count >= $limit ) {
+	// Y un segundo cupo por dirección a secas, para que probar pedidos distintos
+	// uno detrás de otro tampoco salga gratis.
+	$global = 'apg_wfw_rl_' . md5( sanitize_key( $bucket ) . '|' . $ip );
+	$total  = (int) get_transient( $global );
+	$techo  = (int) apply_filters( 'apg_withdrawal_rate_limit_ip_max', $limit * 4, $bucket );
+
+	if ( $count >= $limit || ( $techo > 0 && $total >= $techo ) ) {
 		return true;
 	}
 
 	set_transient( $key, $count + 1, $window );
+	set_transient( $global, $total + 1, $window );
+
 	return false;
 }
 
@@ -107,7 +83,7 @@ function apg_withdrawal_is_rate_limited( $email, $bucket = 'submit' ) {
  * @return bool True when the honeypot was filled.
  */
 function apg_withdrawal_honeypot_was_filled() {
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Inspection only, no state change; the submission nonce is verified by every caller: procesador.php:412, procesador.php:555 and formulario.php:509.
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Inspection only, no state change; the submission nonce is verified by every caller: procesador.php:641, procesador.php:779 and formulario.php:512.
 	return ! empty( $_POST['apg_withdrawal_website'] );
 }
 
@@ -383,7 +359,7 @@ function apg_withdrawal_process_submission_data( $data ) {
 	$verified    = ! empty( $data['verified'] );
 	$settings    = apg_withdrawal_get_settings();
 
-	if ( apg_withdrawal_is_rate_limited( $email ) ) {
+	if ( apg_withdrawal_is_rate_limited( $order_ref ) ) {
 		return 'throttle';
 	}
 
@@ -520,7 +496,7 @@ function apg_withdrawal_process_submission_data( $data ) {
 		}
 
 		if ( '1' === $settings['store_ip'] ) {
-			update_post_meta( $post_id, '_apg_withdrawal_ip', WC_Geolocation::get_ip_address() );
+			update_post_meta( $post_id, '_apg_withdrawal_ip', apg_withdrawal_get_client_ip() );
 		}
 
 		if ( '1' === $settings['store_user_agent'] ) {
@@ -585,11 +561,25 @@ function apg_withdrawal_process_submission_data( $data ) {
 		apg_withdrawal_add_order_note( $validation['order'], $post_id, $scope, $details );
 		apg_withdrawal_maybe_set_order_status( $validation['order'], $post_id );
 
+		/*
+		 * El acuse va a la dirección que consta en el pedido, no a la que se
+		 * escribió en el formulario. Quien tiene la sesión iniciada valida por
+		 * ser dueño del pedido, sin que su correo se compruebe, y con eso podía
+		 * hacer que la tienda enviase el acuse a una dirección cualquiera.
+		 */
+		$destino = is_callable( array( $validation['order'], 'get_billing_email' ) )
+			? (string) $validation['order']->get_billing_email()
+			: '';
+
+		if ( '' === $destino || ! is_email( $destino ) ) {
+			$destino = $email;
+		}
+
 		// Customer acknowledgement: capture delivery status (mailer acceptance,
 		// not real recipient delivery) as legal evidence under Art. 16 bis(8).
 		$initial_delivery = apg_withdrawal_send_with_delivery_capture(
-			function () use ( $email, $name, $order_ref, $scope, $post_id, $phone, $declared_at ) {
-				apg_withdrawal_send_customer_email( $email, $name, $order_ref, $scope, $post_id, get_date_from_gmt( $declared_at ), $phone );
+			function () use ( $destino, $name, $order_ref, $scope, $post_id, $phone, $declared_at ) {
+				apg_withdrawal_send_customer_email( $destino, $name, $order_ref, $scope, $post_id, get_date_from_gmt( $declared_at ), $phone );
 			}
 		);
 		update_post_meta( $post_id, '_apg_withdrawal_initial_email_delivery', $initial_delivery );
@@ -622,7 +612,7 @@ function apg_withdrawal_process_submission_data( $data ) {
  * @return array Submission payload.
  */
 function apg_withdrawal_read_confirmation_post() {
-	// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified by every caller before this runs: procesador.php:412, procesador.php:555 and formulario.php:509. Each field is sanitised by the matching callback inside apg_withdrawal_process_submission_data().
+	// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified by every caller before this runs: procesador.php:641, procesador.php:779 and formulario.php:512. Each field is sanitised by the matching callback inside apg_withdrawal_process_submission_data().
 	return array(
 		'order'       => isset( $_POST['apg_withdrawal_order'] ) ? wp_unslash( $_POST['apg_withdrawal_order'] ) : '',
 		'name'        => isset( $_POST['apg_withdrawal_name'] ) ? wp_unslash( $_POST['apg_withdrawal_name'] ) : '',
@@ -694,7 +684,7 @@ function apg_withdrawal_ajax_preview() {
 
 	// The preview answers whether an order number and an e-mail address belong
 	// together, so it gets the same ceiling as the submission it precedes.
-	if ( apg_withdrawal_is_rate_limited( $email, 'preview' ) ) {
+	if ( apg_withdrawal_is_rate_limited( $order_id, 'preview' ) ) {
 		wp_send_json_error(
 			array(
 				'message' => apg_withdrawal_render_notice_html( 'throttle' ),

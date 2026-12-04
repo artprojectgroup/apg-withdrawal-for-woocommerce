@@ -415,7 +415,20 @@ function apg_withdrawal_render_details_metabox( $post ) {
 
 	if ( $post->post_content ) {
 		echo '<h4>' . esc_html__( 'Additional details', 'apg-withdrawal-for-woocommerce' ) . '</h4>';
-		echo '<div class="apg-withdrawal-details-box">' . wp_kses_post( wpautop( $post->post_content ) ) . '</div>';
+		/*
+		 * Lo escribió quien rellenó el formulario, que no tiene `unfiltered_html`:
+		 * se escapa primero y sólo después se le devuelven los saltos de línea.
+		 * `wp_kses_post()` dejaría pasar `div`, `id` y `class`, y con eso basta
+		 * para que los scripts del escritorio actúen sobre lo que creen suyo.
+		 */
+		echo wp_kses(
+			'<div class="apg-withdrawal-details-box">' . wpautop( esc_html( $post->post_content ) ) . '</div>',
+			array(
+				'div' => array( 'class' => array( 'apg-withdrawal-details-box' ) ),
+				'p'   => array(),
+				'br'  => array(),
+			)
+		);
 	}
 
 	$selected_products = get_post_meta( $post->ID, '_apg_withdrawal_products', true );

@@ -281,6 +281,7 @@ function apg_withdrawal_get_settings() {
 		'termination_enabled'             => '0',
 		'termination_page_id'             => '0',
 		'termination_label'               => '',
+		'holidays'                        => '',
 	);
 
 	return wp_parse_args( get_option( 'apg_withdrawal_settings', array() ), $defaults );

@@ -123,6 +123,17 @@ $tab = 1;
 				</tr>
 				<tr valign="top">
 					<th scope="row" class="titledesc">
+						<label for="apg_withdrawal_settings[holidays]">
+							<?php esc_html_e( 'Public holidays', 'apg-withdrawal-for-woocommerce' ); ?>
+						</label>
+					</th>
+					<td class="forminp">
+						<textarea id="apg_withdrawal_settings[holidays]" name="apg_withdrawal_settings[holidays]" rows="3" cols="40" tabindex="<?php echo esc_attr( $tab ); $tab++; ?>"><?php echo esc_textarea( isset( $apg_withdrawal_settings['holidays'] ) ? $apg_withdrawal_settings['holidays'] : '' ); ?></textarea>
+						<p class="description"><?php esc_html_e( 'When the period would end on a Saturday, a Sunday or one of these days, it runs until the end of the next working day, as the EU rules on reckoning periods require. One date per line: 2027-01-06 for a single year, or 01-06 for one that falls on the same date every year. Leave it empty and only weekends count.', 'apg-withdrawal-for-woocommerce' ); ?></p>
+					</td>
+				</tr>
+				<tr valign="top">
+					<th scope="row" class="titledesc">
 						<label for="apg_withdrawal_settings[deadline_source]">
 							<?php esc_html_e( 'Deadline source', 'apg-withdrawal-for-woocommerce' ); ?>
 						</label>

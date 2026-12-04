@@ -236,9 +236,8 @@ function apg_withdrawal_get_request_quantities( $post_id ) {
  * @return array Associative array with keys 'timestamp', 'source' and 'date'.
  */
 function apg_withdrawal_get_deadline_timestamp( $order, $settings ) {
-	$source          = isset( $settings['deadline_source'] ) ? $settings['deadline_source'] : 'completed';
-	$withdrawal_days = isset( $settings['withdrawal_days'] ) ? max( 1, absint( $settings['withdrawal_days'] ) ) : 14;
-	$date            = false;
+	$source = isset( $settings['deadline_source'] ) ? $settings['deadline_source'] : 'completed';
+	$date   = false;
 
 	if ( 'completed' === $source && is_callable( array( $order, 'get_date_completed' ) ) ) {
 		$date = $order->get_date_completed();
@@ -254,13 +253,25 @@ function apg_withdrawal_get_deadline_timestamp( $order, $settings ) {
 			'timestamp' => 0,
 			'source'    => $source,
 			'date'      => '',
+			'country'   => '',
+			'days'      => 0,
 		);
 	}
 
+	// How long the period lasts is the consumer's country's business, and when
+	// it expires is Regulation (EEC, Euratom) No 1182/71's. The grace days the
+	// shop adds ride on top of the statutory period, so they are part of the
+	// count rather than seconds bolted onto the end: a deadline that lands on a
+	// Sunday because of them is extended just the same.
+	$country = apg_withdrawal_get_order_country( $order );
+	$days    = apg_withdrawal_get_period_days( $order, $settings ) + absint( $settings['grace_days'] );
+
 	return array(
-		'timestamp' => $date->getTimestamp() + ( $withdrawal_days * DAY_IN_SECONDS ) + ( absint( $settings['grace_days'] ) * DAY_IN_SECONDS ),
+		'timestamp' => apg_withdrawal_compute_deadline( $date->getTimestamp(), $days, $country ),
 		'source'    => $source,
 		'date'      => gmdate( 'Y-m-d H:i:s', $date->getTimestamp() ),
+		'country'   => $country,
+		'days'      => $days,
 	);
 }
 
@@ -640,7 +651,9 @@ function apg_withdrawal_add_order_note( $order, $post_id, $scope, $details ) {
 			sprintf(
 				/* translators: %s customer details. */
 				__( 'Withdrawal details: %s', 'apg-withdrawal-for-woocommerce' ),
-				$details
+				// La nota la imprime WooCommerce con `wp_kses_post()`, así que el
+				// texto del cliente se escapa aquí, al componerla.
+				esc_html( $details )
 			),
 			0,
 			false

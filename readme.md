@@ -8,7 +8,7 @@ Tags: withdrawal, right of withdrawal, woocommerce, refund, consumer rights
 Requires at least: 6.0
 
 Tested up to: 7.2
-Stable tag: 0.9.0
+Stable tag: 0.10.0
 
 Requires PHP: 7.4
 
@@ -35,6 +35,7 @@ Añade a WooCommerce un flujo de trabajo de desistimiento online con formulario 
 * Estado de pedido propio de WooCommerce *Desistimiento solicitado*, aplicable opcionalmente al pedido en cuanto se recibe una declaración, para poder filtrar, ordenar y editar en lote los pedidos afectados con las herramientas nativas.
 * Cuenta para el reembolso (IBAN) opcional, validada con los dígitos de control internacionales (ISO 7064 MOD-97-10).
 * Función de rescisión de contrato en línea (artículo 23 de la propuesta de Digital Fairness Act): formulario propio con los textos que fija el artículo, disponible mientras dure el contrato y sin plazo que lo limite, y acuse de recibo que indica la fecha en que la rescisión surte efecto. Viene desactivada, y el filtro `apg_withdrawal_termination_effective_date` sirve para las tiendas cuyos contratos terminan con preaviso o al cerrar el ciclo de facturación.
+* El plazo se cuenta como manda el Reglamento (CEE, Euratom) n.º 1182/71: acaba al final de su último día y, si ese día es sábado, domingo o un festivo que haya declarado la tienda, al final del siguiente día hábil. La duración legal sale del país del cliente —catorce días en todo el EEE, que el artículo 9 de la Directiva 2011/83/UE armoniza por completo— y la tienda que da más sigue dándolo.
 * Doble confirmación opcional para invitados: la solicitud queda retenida hasta que el cliente abre un enlace de un solo uso enviado a la dirección del pedido, conservando la fecha y la hora del envío original.
 * Ajuste de jurisdicción (base UE / España) que determina la referencia normativa que se muestra al cliente.
 * API REST bajo `apg-withdrawal/v1` para listar, consultar, crear y tramitar solicitudes desde tiendas headless e integraciones de back-office.
@@ -135,6 +136,14 @@ El plugin no elimina automáticamente las solicitudes de desistimiento registrad
 **APG Desistimiento para WooCommerce** es un plugin gratuito. **Art Project Group** no proporciona soporte técnico gratuito, pero ofrece un servicio de [soporte técnico](https://artprojectgroup.es/tienda/soporte-tecnico) de pago para instalación y configuración.
 
 ## Changelog
+### 0.10.0
+* Los detalles que escribe el cliente se escapan allá donde la tienda los lee, en el registro de solicitudes y en las notas del pedido.
+* La dirección del visitante se resuelve en un único sitio, y una cabecera de proxy sólo se cree cuando la conexión viene de un proxy que la tienda ha declarado. Nuevo filtro `apg_withdrawal_trusted_proxies`.
+* El acuse de recibo va siempre a la dirección que consta en el pedido, y el limitador de intentos ya no se estrena escribiendo otra.
+* El plazo de desistimiento vence ahora como lo cuenta el derecho de la UE: al final de su último día y, si ese día cae en sábado, domingo o en un festivo de los que hayas declarado, al final del siguiente día hábil. Sólo puede dar más tiempo al cliente, nunca menos.
+* El plazo legal se lee del país del cliente —catorce días en todo el EEE— y la tienda que da más sigue dándolo. Nuevos filtros `apg_withdrawal_country_periods`, `apg_withdrawal_period_days`, `apg_withdrawal_holidays`, `apg_withdrawal_weekend_days`, `apg_withdrawal_order_country`, `apg_withdrawal_extend_to_working_day` y `apg_withdrawal_reckon_by_regulation`.
+* Nuevo ajuste *Días festivos*: los días que empujan un vencimiento al siguiente día hábil.
+
 ### 0.9.0
 * Nueva función de rescisión de contrato en línea, la que exigirá el artículo 23 de la propuesta de Digital Fairness Act: formulario propio de dos pasos, los textos que fija la norma y un acuse que indica la fecha en que surte efecto. Viene desactivada.
 * La renuncia por contenido digital ya no pierde la marca en el checkout clásico cuando WooCommerce refresca el pedido al cambiar la dirección, el envío o la forma de pago.

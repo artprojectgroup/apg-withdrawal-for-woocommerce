@@ -4,7 +4,7 @@ Donate link: https://artprojectgroup.com/shop/donation
 Tags: withdrawal, right of withdrawal, woocommerce, refund, consumer rights
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 0.9.0
+Stable tag: 0.10.0
 Requires PHP: 7.4
 WC requires at least: 7.0
 WC tested up to: 11.3.1
@@ -27,6 +27,7 @@ Add to WooCommerce an online withdrawal workflow with customer form, My Account 
 * Own WooCommerce order status *Withdrawal requested*, optionally applied to the order as soon as a declaration is received, so affected orders can be filtered, sorted and bulk-edited with the native tools.
 * Optional refund account (IBAN) validated with the international control digits (ISO 7064 MOD-97-10).
 * Online contract termination function (Article 23 of the proposed Digital Fairness Act): a form of its own with the wording the article prescribes, available for as long as the contract lasts and with no deadline, and an acknowledgement of receipt stating the date on which the termination takes effect. Shipped switched off, with the `apg_withdrawal_termination_effective_date` filter for shops whose contracts end on a notice period or a billing cycle.
+* The withdrawal period is reckoned as Regulation (EEC, Euratom) No 1182/71 requires: it ends at the end of its last day and, where that day is a Saturday, a Sunday or a public holiday the shop has declared, at the end of the next working day. The statutory length comes from the customer's country — fourteen days across the EEA, which Article 9 of Directive 2011/83/EU harmonises fully — and a shop that grants more keeps granting it.
 * Optional double opt-in for guests: the request is held until the customer opens a single-use link sent to the email address on the order, while keeping the date and time of the original submission.
 * Jurisdiction setting (EU baseline / Spain) that governs the statutory reference shown to the customer.
 * REST API under `apg-withdrawal/v1` to list, read, create and progress requests from headless storefronts and back-office integrations.
@@ -135,6 +136,14 @@ The plugin does not delete withdrawal request records automatically. As a genera
 6. Edit withdrawal screen with full request details and status history.
 
 == Changelog ==
+= 0.10.0 =
+* The free-text details a customer writes are escaped everywhere the shop reads them, in the request log and in the order notes.
+* The visitor's address is resolved in one place, and a proxy header is believed only when the connection comes from a proxy the shop has declared. New `apg_withdrawal_trusted_proxies` filter.
+* The acknowledgement of receipt always goes to the address on the order, and the attempt limiter can no longer be reset by typing a different one.
+* The withdrawal period now expires the way EU law reckons it: at the end of its last day, and, when that day is a Saturday, a Sunday or a public holiday you have declared, at the end of the next working day. It can only ever give the customer more time, never less.
+* The statutory period is read from the customer's country — fourteen days across the EEA — and a shop that grants more keeps granting it. New `apg_withdrawal_country_periods`, `apg_withdrawal_period_days`, `apg_withdrawal_holidays`, `apg_withdrawal_weekend_days`, `apg_withdrawal_order_country`, `apg_withdrawal_extend_to_working_day` and `apg_withdrawal_reckon_by_regulation` filters.
+* New *Public holidays* setting: the days that push a deadline to the next working day.
+
 = 0.9.0 =
 * New online contract termination function, the one Article 23 of the proposed Digital Fairness Act will require: its own two-step form, the prescribed wording, and an acknowledgement stating the date the termination takes effect. Off by default.
 * The digital-content waiver no longer loses its tick in the classic checkout when WooCommerce refreshes the order after an address, shipping or payment change.
@@ -245,8 +254,8 @@ The plugin does not delete withdrawal request records automatically. As a genera
 * Initial release.
 
 == Upgrade Notice ==
-= 0.9.0 =
-* Adds the online contract termination function the Digital Fairness Act will require, switched off until you want it, and stops the digital-content waiver losing its tick in the classic checkout.
+= 0.10.0 =
+* The withdrawal period is now reckoned as EU law requires: it ends at the end of its last day and runs to the next working day when that day is a weekend or a holiday you declared. Deadlines can only get longer, never shorter.
 
 == Thanks ==
 Thanks to everyone who uses the plugin, helps improve it, makes a donation or encourages us with their comments.

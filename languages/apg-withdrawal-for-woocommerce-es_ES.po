@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: APG Withdrawal for WooCommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 20:24+0000\n"
+"POT-Creation-Date: 2026-12-02 09:08+0000\n"
 "PO-Revision-Date: 2026-08-08 09:00+0000\n"
 "Last-Translator: Art Project Group\n"
 "Language-Team: Spanish (Spain)\n"
@@ -44,51 +44,51 @@ msgstr "Art Project Group"
 msgid "https://artprojectgroup.es/"
 msgstr "https://artprojectgroup.es/"
 
-#: apg-withdrawal-for-woocommerce.php:160
 #: apg-withdrawal-for-woocommerce.php:161
-#: apg-withdrawal-for-woocommerce.php:270
-#: apg-withdrawal-for-woocommerce.php:272
-#: apg-withdrawal-for-woocommerce.php:273 includes/admin/funciones-apg.php:729
+#: apg-withdrawal-for-woocommerce.php:162
+#: apg-withdrawal-for-woocommerce.php:271
+#: apg-withdrawal-for-woocommerce.php:273
+#: apg-withdrawal-for-woocommerce.php:274 includes/admin/funciones-apg.php:730
 msgid "Withdrawals"
 msgstr "Desistimientos"
 
-#: apg-withdrawal-for-woocommerce.php:167
+#: apg-withdrawal-for-woocommerce.php:168
 msgid "APG Withdrawal"
 msgstr "APG Desistimiento"
 
-#: apg-withdrawal-for-woocommerce.php:168
-#: apg-withdrawal-for-woocommerce.php:271
-#: apg-withdrawal-for-woocommerce.php:347
-#: apg-withdrawal-for-woocommerce.php:375 includes/clases/pedidos.php:69
+#: apg-withdrawal-for-woocommerce.php:169
+#: apg-withdrawal-for-woocommerce.php:272
+#: apg-withdrawal-for-woocommerce.php:348
+#: apg-withdrawal-for-woocommerce.php:376 includes/clases/pedidos.php:69
 #: includes/clases/pedidos.php:74 includes/clases/producto.php:18
 msgid "Withdrawal"
 msgstr "Desistimiento"
 
-#: apg-withdrawal-for-woocommerce.php:274
+#: apg-withdrawal-for-woocommerce.php:275
 msgid "Add withdrawal"
 msgstr "Añadir desistimiento"
 
-#: apg-withdrawal-for-woocommerce.php:275
+#: apg-withdrawal-for-woocommerce.php:276
 msgid "Edit withdrawal"
 msgstr "Editar desistimiento"
 
-#: apg-withdrawal-for-woocommerce.php:276
+#: apg-withdrawal-for-woocommerce.php:277
 msgid "View withdrawal"
 msgstr "Ver desistimiento"
 
-#: apg-withdrawal-for-woocommerce.php:277
+#: apg-withdrawal-for-woocommerce.php:278
 msgid "Search withdrawals"
 msgstr "Buscar desistimientos"
 
-#: apg-withdrawal-for-woocommerce.php:421
+#: apg-withdrawal-for-woocommerce.php:422
 msgid "Withdraw from the contract here *"
 msgstr "Desistir del contrato aquí *"
 
-#: apg-withdrawal-for-woocommerce.php:426 includes/clases/enlace.php:56
+#: apg-withdrawal-for-woocommerce.php:427 includes/clases/enlace.php:56
 msgid "Withdraw from the contract here"
 msgstr "Desistir del contrato aquí"
 
-#: apg-withdrawal-for-woocommerce.php:445
+#: apg-withdrawal-for-woocommerce.php:446
 msgid ""
 "* The standard withdrawal period for this order may have expired. You may "
 "still submit a request and it will be reviewed by the store."
@@ -96,7 +96,7 @@ msgstr ""
 "* El plazo ordinario de desistimiento para este pedido puede haber expirado. "
 "Puedes enviar igualmente tu solicitud y será revisada por la tienda."
 
-#: apg-withdrawal-for-woocommerce.php:563 includes/admin/funciones-apg.php:255
+#: apg-withdrawal-for-woocommerce.php:564 includes/admin/funciones-apg.php:255
 msgid "Confirm withdrawal"
 msgstr "Confirmar desistimiento"
 
@@ -130,7 +130,7 @@ msgstr ""
 "activo."
 
 #. translators: %s saved button label.
-#: includes/admin/funciones-apg.php:469
+#: includes/admin/funciones-apg.php:470
 #, php-format
 msgid ""
 "The confirmation button label \"%s\" looks ambiguous. Article 11a of "
@@ -145,15 +145,15 @@ msgstr ""
 "desistimiento. Plantéate utilizar \"Confirmar desistimiento\" o una "
 "formulación equivalente que no dé lugar a dudas en tu idioma."
 
-#: includes/admin/funciones-apg.php:519
+#: includes/admin/funciones-apg.php:520
 msgid "European Union (baseline)"
 msgstr "Unión Europea (base)"
 
-#: includes/admin/funciones-apg.php:520
+#: includes/admin/funciones-apg.php:521
 msgid "Spain"
 msgstr "España"
 
-#: includes/admin/funciones-apg.php:570
+#: includes/admin/funciones-apg.php:571
 msgid ""
 "This request is governed by Articles 102 to 108 of Royal Legislative Decree "
 "1/2007 (TRLGDCU) and by Article 11a of Directive 2011/83/EU, added by "
@@ -164,7 +164,7 @@ msgstr ""
 "2011/83/UE, añadido por la Directiva (UE) 2023/2673, que se aplica "
 "directamente desde el 19 de junio de 2026."
 
-#: includes/admin/funciones-apg.php:573
+#: includes/admin/funciones-apg.php:574
 msgid ""
 "This request is governed by Directive 2011/83/EU on consumer rights, as "
 "amended by Directive (EU) 2023/2673, whose Article 11a has applied since 19 "
@@ -175,46 +175,46 @@ msgstr ""
 "bis se aplica desde el 19 de junio de 2026."
 
 #. translators: %s plugin name
-#: includes/admin/funciones-apg.php:667 includes/admin/funciones-apg.php:681
+#: includes/admin/funciones-apg.php:668 includes/admin/funciones-apg.php:682
 #: includes/cuadro-informacion.php:56
 #, php-format
 msgid "Please, rate %s:"
 msgstr "Por favor, valora %s:"
 
 #. translators: %s plugin name
-#: includes/admin/funciones-apg.php:667
+#: includes/admin/funciones-apg.php:668
 msgid "Unknown rating"
 msgstr "Valoración desconocida"
 
-#: includes/admin/funciones-apg.php:701 includes/cuadro-informacion.php:18
+#: includes/admin/funciones-apg.php:702 includes/cuadro-informacion.php:18
 msgid "Make a donation by "
 msgstr "Haz una donación por "
 
-#: includes/admin/funciones-apg.php:703 includes/cuadro-informacion.php:30
+#: includes/admin/funciones-apg.php:704 includes/cuadro-informacion.php:30
 msgid "Follow us on "
 msgstr "Síguenos en "
 
-#: includes/admin/funciones-apg.php:704 includes/cuadro-informacion.php:34
+#: includes/admin/funciones-apg.php:705 includes/cuadro-informacion.php:34
 msgid "More plugins on "
 msgstr "Más plugins en "
 
-#: includes/admin/funciones-apg.php:705 includes/cuadro-informacion.php:42
+#: includes/admin/funciones-apg.php:706 includes/cuadro-informacion.php:42
 msgid "Contact us by "
 msgstr "Contacta con nosotros por "
 
-#: includes/admin/funciones-apg.php:727
+#: includes/admin/funciones-apg.php:728
 msgid "Support of "
 msgstr "Soporte de "
 
-#: includes/admin/funciones-apg.php:727 includes/cuadro-informacion.php:46
+#: includes/admin/funciones-apg.php:728 includes/cuadro-informacion.php:46
 msgid "Support"
 msgstr "Soporte"
 
-#: includes/admin/funciones-apg.php:728
+#: includes/admin/funciones-apg.php:729
 msgid "Settings of "
 msgstr "Ajustes de "
 
-#: includes/admin/funciones-apg.php:728
+#: includes/admin/funciones-apg.php:729
 msgid "Settings"
 msgstr "Ajustes"
 
@@ -229,7 +229,7 @@ msgstr "Pendiente"
 #: includes/clases/class-apg-withdrawal-help.php:204
 #: includes/clases/emails/class-apg-withdrawal-email-status.php:71
 #: includes/clases/pedidos.php:107 includes/clases/pedidos.php:297
-#: includes/formulario.php:172
+#: includes/formulario.php:183
 msgid "Accepted"
 msgstr "Aceptado"
 
@@ -237,7 +237,7 @@ msgstr "Aceptado"
 #: includes/clases/class-apg-withdrawal-help.php:205
 #: includes/clases/emails/class-apg-withdrawal-email-status.php:72
 #: includes/clases/pedidos.php:108 includes/clases/pedidos.php:298
-#: includes/formulario.php:173
+#: includes/formulario.php:184
 msgid "Rejected"
 msgstr "Rechazado"
 
@@ -245,7 +245,7 @@ msgstr "Rechazado"
 #: includes/clases/class-apg-withdrawal-help.php:206
 #: includes/clases/emails/class-apg-withdrawal-email-status.php:73
 #: includes/clases/pedidos.php:109 includes/clases/pedidos.php:299
-#: includes/formulario.php:174
+#: includes/formulario.php:185
 msgid "Completed"
 msgstr "Completado"
 
@@ -331,7 +331,7 @@ msgstr "Fecha"
 
 #: includes/clases/admin/solicitudes.php:337
 #: includes/clases/class-apg-withdrawal-help.php:159
-#: includes/formulario.php:225
+#: includes/formulario.php:236
 msgid "Contract termination"
 msgstr "Rescisión de contrato"
 
@@ -339,7 +339,7 @@ msgstr "Rescisión de contrato"
 #: includes/clases/admin/solicitudes.php:397
 #: includes/clases/admin/solicitudes.php:729 includes/clases/emails.php:90
 #: includes/clases/emails.php:145 includes/clases/formulario.php:259
-#: includes/clases/formulario.php:675 includes/clases/woocommerce.php:625
+#: includes/clases/formulario.php:675 includes/clases/woocommerce.php:636
 #: templates/emails/apg-withdrawal-admin.php:19
 #: templates/emails/apg-withdrawal-customer.php:19
 #: templates/emails/plain/apg-withdrawal-admin.php:19
@@ -351,7 +351,7 @@ msgstr "Solo productos específicos"
 #: includes/clases/admin/solicitudes.php:397
 #: includes/clases/admin/solicitudes.php:729 includes/clases/emails.php:90
 #: includes/clases/emails.php:145 includes/clases/formulario.php:259
-#: includes/clases/formulario.php:674 includes/clases/woocommerce.php:625
+#: includes/clases/formulario.php:674 includes/clases/woocommerce.php:636
 #: templates/emails/apg-withdrawal-admin.php:20
 #: templates/emails/apg-withdrawal-customer.php:20
 #: templates/emails/plain/apg-withdrawal-admin.php:20
@@ -387,7 +387,7 @@ msgstr "Cuenta para el reembolso"
 
 #: includes/clases/admin/solicitudes.php:378
 #: includes/clases/class-apg-withdrawal-help.php:141
-#: includes/formulario.php:127
+#: includes/formulario.php:138
 msgid "Deadline source"
 msgstr "Fuente del plazo"
 
@@ -621,19 +621,19 @@ msgstr "Desistimiento excluido"
 
 #: includes/clases/categoria.php:25
 #: includes/clases/class-apg-withdrawal-help.php:183
-#: includes/clases/producto.php:42 includes/formulario.php:385
+#: includes/clases/producto.php:42 includes/formulario.php:396
 msgid "Digital content"
 msgstr "Contenido digital"
 
 #: includes/clases/categoria.php:26
 #: includes/clases/class-apg-withdrawal-help.php:184
-#: includes/clases/producto.php:43 includes/formulario.php:386
+#: includes/clases/producto.php:43 includes/formulario.php:397
 msgid "Personalised product"
 msgstr "Producto personalizado"
 
 #: includes/clases/categoria.php:27
 #: includes/clases/class-apg-withdrawal-help.php:185
-#: includes/clases/producto.php:44 includes/formulario.php:387
+#: includes/clases/producto.php:44 includes/formulario.php:398
 msgid "Manual review required"
 msgstr "Revisión manual requerida"
 
@@ -796,7 +796,7 @@ msgstr ""
 "completado, el plugin cambia de una a otra solo."
 
 #: includes/clases/class-apg-withdrawal-help.php:142
-#: includes/formulario.php:141
+#: includes/formulario.php:152
 msgid "Store IP address?"
 msgstr "¿Almacenar dirección IP?"
 
@@ -809,7 +809,7 @@ msgstr ""
 "quién la mandó y cuándo."
 
 #: includes/clases/class-apg-withdrawal-help.php:143
-#: includes/formulario.php:149
+#: includes/formulario.php:160
 msgid "Store browser identifier?"
 msgstr "¿Almacenar identificador de navegador?"
 
@@ -824,7 +824,7 @@ msgstr ""
 "privacidad."
 
 #: includes/clases/class-apg-withdrawal-help.php:144
-#: includes/formulario.php:157
+#: includes/formulario.php:168
 msgid "Delete all data on uninstall?"
 msgstr "¿Borrar todos los datos al desinstalar?"
 
@@ -837,7 +837,7 @@ msgstr ""
 "están. Marcado, se lo lleva todo por delante, y no hay vuelta atrás."
 
 #: includes/clases/class-apg-withdrawal-help.php:149
-#: includes/formulario.php:178
+#: includes/formulario.php:189
 msgid "Request handling"
 msgstr "Gestión de solicitudes"
 
@@ -846,7 +846,7 @@ msgid "What happens the moment a declaration arrives."
 msgstr "Lo que pasa en el momento en que llega una declaración."
 
 #: includes/clases/class-apg-withdrawal-help.php:152
-#: includes/formulario.php:184
+#: includes/formulario.php:195
 msgid "Order status when a request is received"
 msgstr "Estado del pedido al recibir una solicitud"
 
@@ -861,7 +861,7 @@ msgstr ""
 "siempre de WooCommerce. Déjalo como viene y el pedido no se toca."
 
 #: includes/clases/class-apg-withdrawal-help.php:153
-#: includes/clases/formulario.php:697 includes/formulario.php:200
+#: includes/clases/formulario.php:697 includes/formulario.php:211
 msgid "Account for the refund (IBAN)"
 msgstr "Cuenta para el reembolso (IBAN)"
 
@@ -878,7 +878,7 @@ msgstr ""
 "privacidad y lo borra el borrador. Pídelo sólo si de verdad lo necesitas."
 
 #: includes/clases/class-apg-withdrawal-help.php:154
-#: includes/formulario.php:215
+#: includes/formulario.php:226
 msgid "Confirm guest requests by email?"
 msgstr "¿Confirmar por correo electrónico las solicitudes de invitados?"
 
@@ -901,10 +901,14 @@ msgid ""
 "the proposed Digital Fairness Act will ask you to offer it online for as "
 "long as the contract lasts. It is a proposal, so nothing is required of you "
 "yet."
-msgstr "Rescindir no es desistir. Desistir deshace una compra dentro de su plazo; rescindir termina un contrato que sigue vivo, y el artículo 23 de la propuesta de Digital Fairness Act te pedirá ofrecerlo en línea mientras dure el contrato. Es una propuesta, así que todavía no se te exige nada."
+msgstr ""
+"Rescindir no es desistir. Desistir deshace una compra dentro de su plazo; "
+"rescindir termina un contrato que sigue vivo, y el artículo 23 de la "
+"propuesta de Digital Fairness Act te pedirá ofrecerlo en línea mientras dure "
+"el contrato. Es una propuesta, así que todavía no se te exige nada."
 
 #: includes/clases/class-apg-withdrawal-help.php:162
-#: includes/formulario.php:242
+#: includes/formulario.php:253
 msgid "Offer online contract termination?"
 msgstr "¿Ofrecer la rescisión de contratos en línea?"
 
@@ -913,10 +917,13 @@ msgid ""
 "off by default. Switch it on and the form starts answering; leave it off and "
 "the page says the shop does not offer it. It suits subscriptions and "
 "continuing services."
-msgstr "viene desactivada. Enciéndela y el formulario empieza a responder; déjala apagada y la página avisa de que la tienda no lo ofrece. Encaja en suscripciones y servicios continuados."
+msgstr ""
+"viene desactivada. Enciéndela y el formulario empieza a responder; déjala "
+"apagada y la página avisa de que la tienda no lo ofrece. Encaja en "
+"suscripciones y servicios continuados."
 
 #: includes/clases/class-apg-withdrawal-help.php:163
-#: includes/formulario.php:253
+#: includes/formulario.php:264
 msgid "Contract termination page"
 msgstr "Página de rescisión de contrato"
 
@@ -924,10 +931,12 @@ msgstr "Página de rescisión de contrato"
 msgid ""
 "the page where you publish the termination form shortcode. Without a page "
 "there is no link to offer."
-msgstr "la página donde publicas el shortcode del formulario de rescisión. Sin página no hay enlace que ofrecer."
+msgstr ""
+"la página donde publicas el shortcode del formulario de rescisión. Sin "
+"página no hay enlace que ofrecer."
 
 #: includes/clases/class-apg-withdrawal-help.php:164
-#: includes/formulario.php:298
+#: includes/formulario.php:309
 msgid "Termination link text"
 msgstr "Texto del enlace de rescisión"
 
@@ -935,7 +944,9 @@ msgstr "Texto del enlace de rescisión"
 msgid ""
 "empty for the wording the article prescribes. Whatever you write instead has "
 "to be just as plain: the customer must not have to guess what the link does."
-msgstr "vacío para el texto que fija el artículo. Lo que escribas en su lugar tiene que ser igual de claro: el cliente no debe adivinar qué hace el enlace."
+msgstr ""
+"vacío para el texto que fija el artículo. Lo que escribas en su lugar tiene "
+"que ser igual de claro: el cliente no debe adivinar qué hace el enlace."
 
 #: includes/clases/class-apg-withdrawal-help.php:169
 msgid "Automation and emails"
@@ -1036,7 +1047,7 @@ msgstr ""
 "al estado del producto."
 
 #: includes/clases/class-apg-withdrawal-help.php:186
-#: includes/formulario.php:391
+#: includes/formulario.php:402
 msgid "Exclusion notice texts"
 msgstr "Textos de aviso de exclusión"
 
@@ -1051,7 +1062,7 @@ msgstr ""
 "Deja un campo vacío para conservar el texto traducido que trae el plugin."
 
 #: includes/clases/class-apg-withdrawal-help.php:191
-#: includes/formulario.php:417
+#: includes/formulario.php:428
 msgid "Digital content waiver"
 msgstr "Renuncia al desistimiento de contenido digital"
 
@@ -1066,7 +1077,7 @@ msgstr ""
 "demostrarlo. Esta casilla al pagar es esa prueba."
 
 #: includes/clases/class-apg-withdrawal-help.php:194
-#: includes/formulario.php:422
+#: includes/formulario.php:433
 msgid "When to show the checkbox"
 msgstr "Cuándo mostrar la casilla"
 
@@ -1079,7 +1090,7 @@ msgstr ""
 "los pedidos. Lo normal es la opción de en medio."
 
 #: includes/clases/class-apg-withdrawal-help.php:195
-#: includes/formulario.php:439
+#: includes/formulario.php:450
 msgid "Custom checkbox text"
 msgstr "Texto personalizado de la casilla"
 
@@ -2062,11 +2073,11 @@ msgstr ""
 msgid "%1$s x %2$d of %3$d"
 msgstr "%1$s x %2$d de %3$d"
 
-#: includes/clases/woocommerce.php:423
+#: includes/clases/woocommerce.php:434
 msgid "This product is excluded from the right of withdrawal."
 msgstr "Este producto está excluido del derecho de desistimiento."
 
-#: includes/clases/woocommerce.php:425
+#: includes/clases/woocommerce.php:436
 msgid ""
 "This product contains digital content. If you requested its immediate supply "
 "and acknowledged the loss of the right of withdrawal at purchase, you no "
@@ -2076,7 +2087,7 @@ msgstr ""
 "inmediato y reconociste la pérdida del derecho de desistimiento en el "
 "momento de la compra, ya no dispones del derecho de desistimiento."
 
-#: includes/clases/woocommerce.php:427
+#: includes/clases/woocommerce.php:438
 msgid ""
 "This product is made to your specifications or clearly personalised, and is "
 "therefore excluded from the right of withdrawal."
@@ -2085,7 +2096,7 @@ msgstr ""
 "claramente personalizado, por lo que queda excluido del derecho de "
 "desistimiento."
 
-#: includes/clases/woocommerce.php:429
+#: includes/clases/woocommerce.php:440
 msgid ""
 "The applicability of the right of withdrawal on this product will be "
 "reviewed manually by the store after a request is submitted."
@@ -2094,22 +2105,22 @@ msgstr ""
 "revisada manualmente por la tienda tras enviar una solicitud."
 
 #. translators: 1: scope label, 2: log id.
-#: includes/clases/woocommerce.php:630
+#: includes/clases/woocommerce.php:641
 #, php-format
 msgid "Withdrawal request received (%1$s). Log ID: #%2$d"
 msgstr "Solicitud de desistimiento recibida (%1$s). ID de registro: #%2$d"
 
 #. translators: %s customer details.
-#: includes/clases/woocommerce.php:642
+#: includes/clases/woocommerce.php:653
 #, php-format
 msgid "Withdrawal details: %s"
 msgstr "Detalles del desistimiento: %s"
 
-#: includes/clases/woocommerce.php:676
+#: includes/clases/woocommerce.php:687
 msgid "Exercise the right of withdrawal"
 msgstr "Ejercer derecho de desistimiento"
 
-#: includes/clases/woocommerce.php:677
+#: includes/clases/woocommerce.php:688
 msgid ""
 "Use this page to exercise your right of withdrawal for WooCommerce orders."
 msgstr ""
@@ -2159,7 +2170,7 @@ msgstr ""
 "electrónico de la tienda en el modelo imprimible de formulario de "
 "desistimiento del Anexo I.B. Déjalo vacío para omitir la línea del teléfono."
 
-#: includes/formulario.php:62 includes/formulario.php:264
+#: includes/formulario.php:62 includes/formulario.php:275
 msgid "Select a page"
 msgstr "Seleccionar una página"
 
@@ -2192,15 +2203,28 @@ msgstr ""
 "de desistimiento. El formulario sigue aceptando solicitudes tardías con un "
 "aviso legal."
 
+#: includes/formulario.php:127
+msgid "Public holidays"
+msgstr "Días festivos"
+
 #: includes/formulario.php:132
+msgid ""
+"When the period would end on a Saturday, a Sunday or one of these days, it "
+"runs until the end of the next working day, as the EU rules on reckoning "
+"periods require. One date per line: 2027-01-06 for a single year, or 01-06 "
+"for one that falls on the same date every year. Leave it empty and only "
+"weekends count."
+msgstr "Cuando el plazo fuera a acabar en sábado, en domingo o en uno de estos días, se prolonga hasta el final del siguiente día hábil, como exigen las reglas de cómputo de la UE. Una fecha por línea: 2027-01-06 para un año concreto, o 01-06 para la que cae siempre el mismo día. Déjalo vacío y sólo contarán los fines de semana."
+
+#: includes/formulario.php:143
 msgid "Completed date"
 msgstr "Fecha de completado"
 
-#: includes/formulario.php:133
+#: includes/formulario.php:144
 msgid "Order created date"
 msgstr "Fecha de creación del pedido"
 
-#: includes/formulario.php:135
+#: includes/formulario.php:146
 msgid ""
 "Use completed date as the default legal approximation. If the order is not "
 "completed yet, the plugin will fall back automatically."
@@ -2208,7 +2232,7 @@ msgstr ""
 "Utilizar la fecha de finalización como aproximación legal predeterminada. Si "
 "el pedido aún no ha sido completado, el plugin lo ajustará automáticamente."
 
-#: includes/formulario.php:162
+#: includes/formulario.php:173
 msgid ""
 "If checked, all withdrawal requests, their metadata and the plugin settings "
 "will be permanently deleted when the plugin is uninstalled. Leave unchecked "
@@ -2218,7 +2242,7 @@ msgstr ""
 "ajustes del plugin se eliminarán de forma permanente al desinstalar el "
 "plugin. Déjalo sin marcar para conservar tus datos."
 
-#: includes/formulario.php:179
+#: includes/formulario.php:190
 msgid ""
 "How a withdrawal declaration is captured and what it does to the linked "
 "order."
@@ -2226,11 +2250,11 @@ msgstr ""
 "Cómo se recoge una declaración de desistimiento y qué efecto tiene sobre el "
 "pedido asociado."
 
-#: includes/formulario.php:189
+#: includes/formulario.php:200
 msgid "Do not change the order status"
 msgstr "No cambiar el estado del pedido"
 
-#: includes/formulario.php:194
+#: includes/formulario.php:205
 msgid ""
 "The plugin registers its own \"Withdrawal requested\" order status, so the "
 "affected orders can be filtered, sorted and bulk-edited with the native "
@@ -2241,19 +2265,19 @@ msgstr ""
 "lote con las herramientas nativas de WooCommerce. Deja el valor por defecto "
 "para no tocar el pedido."
 
-#: includes/formulario.php:205
+#: includes/formulario.php:216
 msgid "Do not ask for it"
 msgstr "No solicitarla"
 
-#: includes/formulario.php:206
+#: includes/formulario.php:217
 msgid "Ask for it, optional"
 msgstr "Solicitarla, opcional"
 
-#: includes/formulario.php:207
+#: includes/formulario.php:218
 msgid "Ask for it, required"
 msgstr "Solicitarla, obligatoria"
 
-#: includes/formulario.php:209
+#: includes/formulario.php:220
 msgid ""
 "Useful when the amount cannot be returned through the original payment "
 "method. The number is validated with the international IBAN control digits "
@@ -2267,7 +2291,7 @@ msgstr ""
 "bancario, se incluye en el exportador de privacidad y el borrador de datos "
 "personales lo elimina por completo. Actívalo solo si realmente lo necesitas."
 
-#: includes/formulario.php:220
+#: includes/formulario.php:231
 msgid ""
 "When a visitor who is not logged in submits the form, the request is held "
 "and a single-use link is sent to the email address on the order; only "
@@ -2283,7 +2307,7 @@ msgstr ""
 "ven afectados."
 
 #. translators: %s: shortcode tag.
-#: includes/formulario.php:231
+#: includes/formulario.php:242
 #, php-format
 msgid ""
 "Article 23 of the proposed Digital Fairness Act will require shops that let "
@@ -2298,7 +2322,7 @@ msgstr ""
 "exige nada: actívala sólo si quieres ir por delante. Publica %s en la página "
 "que elijas."
 
-#: includes/formulario.php:247
+#: includes/formulario.php:258
 msgid ""
 "Off by default. Terminating is not withdrawing: it carries no deadline and "
 "stays available for as long as the contract does, so it suits shops with "
@@ -2309,7 +2333,7 @@ msgstr ""
 "suscripciones o servicios continuados."
 
 #. translators: %s: shortcode tag.
-#: includes/formulario.php:286
+#: includes/formulario.php:297
 #, php-format
 msgid ""
 "Page where the shortcode %s is published. Link to it from your footer or "
@@ -2318,7 +2342,7 @@ msgstr ""
 "Página donde está publicado el shortcode %s. Enlázala desde el pie o desde "
 "el área de cliente con el shortcode de enlace."
 
-#: includes/formulario.php:303
+#: includes/formulario.php:314
 msgid ""
 "Leave it empty for the prescribed wording. Article 23 asks for \"terminate "
 "the contract here\" or an unambiguous equivalent, so anything you write here "
@@ -2328,11 +2352,11 @@ msgstr ""
 "\"rescindir el contrato aquí\" o un equivalente inequívoco, así que lo que "
 "escribas aquí tiene que ser igual de claro."
 
-#: includes/formulario.php:308
+#: includes/formulario.php:319
 msgid "Automation"
 msgstr "Automatización"
 
-#: includes/formulario.php:309
+#: includes/formulario.php:320
 msgid ""
 "Automatically update withdrawal request status when the linked WooCommerce "
 "order changes status."
@@ -2341,28 +2365,28 @@ msgstr ""
 "el pedido de WooCommerce vinculado cambie de estado."
 
 #. translators: %s withdrawal status label.
-#: includes/formulario.php:317
+#: includes/formulario.php:328
 #, php-format
 msgid "Mark as %s when order becomes"
 msgstr "Marcar como %s cuando el pedido pase a"
 
-#: includes/formulario.php:330
+#: includes/formulario.php:341
 msgid "Select order statuses&hellip;"
 msgstr "Seleccionar estados de pedido&hellip;"
 
-#: includes/formulario.php:331
+#: includes/formulario.php:342
 msgid "Order status"
 msgstr "Estado del pedido"
 
-#: includes/formulario.php:340
+#: includes/formulario.php:351
 msgid "WooCommerce order statuses not available."
 msgstr "Estados de pedido de WooCommerce no disponibles."
 
-#: includes/formulario.php:347
+#: includes/formulario.php:358
 msgid "Customer email notifications"
 msgstr "Notificaciones de correo electrónico al cliente"
 
-#: includes/formulario.php:349
+#: includes/formulario.php:360
 msgid ""
 "Send an email to the customer when the withdrawal request status changes. "
 "Configure content in"
@@ -2370,21 +2394,21 @@ msgstr ""
 "Envía un correo electrónico al cliente cuando cambie el estado de la "
 "solicitud de desistimiento. Configura el contenido en"
 
-#: includes/formulario.php:350
+#: includes/formulario.php:361
 msgid "WooCommerce &rsaquo; Settings &rsaquo; Emails"
 msgstr "WooCommerce &rsaquo; Ajustes &rsaquo; Correos electrónicos"
 
 #. translators: %s withdrawal status label.
-#: includes/formulario.php:360
+#: includes/formulario.php:371
 #, php-format
 msgid "Email when changed to %s"
 msgstr "Enviar correo al cambiar a %s"
 
-#: includes/formulario.php:384
+#: includes/formulario.php:395
 msgid "Withdrawal excluded (generic)"
 msgstr "Desistimiento excluido (genérico)"
 
-#: includes/formulario.php:392
+#: includes/formulario.php:403
 msgid ""
 "Text shown on the product page (between the price and the Add to Cart "
 "button) and inside the withdrawal request form for products classified with "
@@ -2397,7 +2421,7 @@ msgstr ""
 "cualquier campo para anular el texto por defecto. Deja un campo vacío para "
 "conservar el texto por defecto traducido."
 
-#: includes/formulario.php:418
+#: includes/formulario.php:429
 msgid ""
 "Show an optional acknowledgement at checkout when the customer is buying "
 "digital content or virtual services subject to the immediate-execution "
@@ -2411,19 +2435,19 @@ msgstr ""
 "activan esta casilla se determina por el campo \"Tipo de desistimiento\" por "
 "producto / por categoría (márcalos como \"Contenido digital\")."
 
-#: includes/formulario.php:431
+#: includes/formulario.php:442
 msgid "Never (disabled)"
 msgstr "Nunca (desactivado)"
 
-#: includes/formulario.php:432
+#: includes/formulario.php:443
 msgid "On products classified as digital content"
 msgstr "En productos clasificados como contenido digital"
 
-#: includes/formulario.php:433
+#: includes/formulario.php:444
 msgid "On every order"
 msgstr "En todos los pedidos"
 
-#: includes/formulario.php:451
+#: includes/formulario.php:462
 msgid ""
 "Pre-filled with the default acknowledgement text. Edit it to customise it, "
 "or clear the field to revert to the default at any time."
