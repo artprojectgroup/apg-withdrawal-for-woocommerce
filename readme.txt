@@ -4,7 +4,7 @@ Donate link: https://artprojectgroup.com/shop/donation
 Tags: withdrawal, right of withdrawal, woocommerce, refund, consumer rights
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 0.10.0
+Stable tag: 0.10.1
 Requires PHP: 7.4
 WC requires at least: 7.0
 WC tested up to: 11.3.1
@@ -136,6 +136,9 @@ The plugin does not delete withdrawal request records automatically. As a genera
 6. Edit withdrawal screen with full request details and status history.
 
 == Changelog ==
+= 0.10.1 =
+* The files of the plugin are loaded by their full path: WP-CLI run from the folder of another plugin no longer breaks the website.
+
 = 0.10.0 =
 * The free-text details a customer writes are escaped everywhere the shop reads them, in the request log and in the order notes.
 * The visitor's address is resolved in one place, and a proxy header is believed only when the connection comes from a proxy the shop has declared. New `apg_withdrawal_trusted_proxies` filter.

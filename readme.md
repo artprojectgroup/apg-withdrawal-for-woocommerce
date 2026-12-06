@@ -8,7 +8,7 @@ Tags: withdrawal, right of withdrawal, woocommerce, refund, consumer rights
 Requires at least: 6.0
 
 Tested up to: 7.2
-Stable tag: 0.10.0
+Stable tag: 0.10.1
 
 Requires PHP: 7.4
 
@@ -136,6 +136,9 @@ El plugin no elimina automáticamente las solicitudes de desistimiento registrad
 **APG Desistimiento para WooCommerce** es un plugin gratuito. **Art Project Group** no proporciona soporte técnico gratuito, pero ofrece un servicio de [soporte técnico](https://artprojectgroup.es/tienda/soporte-tecnico) de pago para instalación y configuración.
 
 ## Changelog
+### 0.10.1
+* Los ficheros del plugin se cargan por su ruta completa: WP-CLI lanzado desde la carpeta de otro plugin ya no rompe la web.
+
 ### 0.10.0
 * Los detalles que escribe el cliente se escapan allá donde la tienda los lee, en el registro de solicitudes y en las notas del pedido.
 * La dirección del visitante se resuelve en un único sitio, y una cabecera de proxy sólo se cree cuando la conexión viene de un proxy que la tienda ha declarado. Nuevo filtro `apg_withdrawal_trusted_proxies`.

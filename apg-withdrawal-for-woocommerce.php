@@ -2,7 +2,7 @@
 /*
 Plugin Name: APG Withdrawal for WooCommerce
 Requires Plugins: woocommerce
-Version: 0.10.0
+Version: 0.10.1
 Plugin URI: https://wordpress.org/plugins/apg-withdrawal-for-woocommerce/
 Description: Add to WooCommerce an online withdrawal workflow compliant with EU requirements.
 Author URI: https://artprojectgroup.es/
@@ -24,7 +24,7 @@ Domain Path: /languages
 defined( 'ABSPATH' ) || exit;
 
 define( 'apg_withdrawal_DIRECCION', plugin_basename( __FILE__ ) );
-define( 'apg_withdrawal_VERSION', '0.10.0' );
+define( 'apg_withdrawal_VERSION', '0.10.1' );
 define( 'apg_withdrawal_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
 add_filter(
@@ -48,7 +48,7 @@ add_filter(
 	3
 );
 
-include_once 'includes/admin/funciones-apg.php';
+include_once __DIR__ . '/includes/admin/funciones-apg.php';
 
 include_once ABSPATH . 'wp-admin/includes/plugin.php';
 if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin( 'woocommerce/woocommerce.php' ) ) {
@@ -125,26 +125,26 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
 			add_filter( 'query_vars', array( $this, 'apg_withdrawal_query_vars' ), 0 );
 			add_shortcode( 'apg_withdrawal_form', array( $this, 'apg_withdrawal_shortcode' ) );
 
-			include_once 'includes/clases/ip.php';
-			include_once 'includes/clases/admin/solicitudes.php';
-			include_once 'includes/clases/emails.php';
-			include_once 'includes/clases/formulario.php';
-			include_once 'includes/clases/pedidos.php';
-			include_once 'includes/clases/procesador.php';
-			include_once 'includes/clases/producto.php';
-			include_once 'includes/clases/categoria.php';
-			include_once 'includes/clases/aviso-producto.php';
-			include_once 'includes/clases/anexo-i-b.php';
-			include_once 'includes/clases/plazos.php';
-			include_once 'includes/clases/woocommerce.php';
-			include_once 'includes/clases/checkout.php';
-			include_once 'includes/clases/rgpd.php';
-			include_once 'includes/clases/enlace.php';
-			include_once 'includes/clases/estado-pedido.php';
-			include_once 'includes/clases/verificacion.php';
-			include_once 'includes/clases/rest.php';
-			include_once 'includes/clases/reembolso.php';
-			include_once 'includes/clases/terminacion.php';
+			include_once __DIR__ . '/includes/clases/ip.php';
+			include_once __DIR__ . '/includes/clases/admin/solicitudes.php';
+			include_once __DIR__ . '/includes/clases/emails.php';
+			include_once __DIR__ . '/includes/clases/formulario.php';
+			include_once __DIR__ . '/includes/clases/pedidos.php';
+			include_once __DIR__ . '/includes/clases/procesador.php';
+			include_once __DIR__ . '/includes/clases/producto.php';
+			include_once __DIR__ . '/includes/clases/categoria.php';
+			include_once __DIR__ . '/includes/clases/aviso-producto.php';
+			include_once __DIR__ . '/includes/clases/anexo-i-b.php';
+			include_once __DIR__ . '/includes/clases/plazos.php';
+			include_once __DIR__ . '/includes/clases/woocommerce.php';
+			include_once __DIR__ . '/includes/clases/checkout.php';
+			include_once __DIR__ . '/includes/clases/rgpd.php';
+			include_once __DIR__ . '/includes/clases/enlace.php';
+			include_once __DIR__ . '/includes/clases/estado-pedido.php';
+			include_once __DIR__ . '/includes/clases/verificacion.php';
+			include_once __DIR__ . '/includes/clases/rest.php';
+			include_once __DIR__ . '/includes/clases/reembolso.php';
+			include_once __DIR__ . '/includes/clases/terminacion.php';
 		}
 
 		/**
