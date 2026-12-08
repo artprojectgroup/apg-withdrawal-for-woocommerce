@@ -822,6 +822,19 @@ function apg_withdrawal_change_status( $post_id, $new_status, $user_id = null ) 
 		$customer_name  = get_post_meta( $post_id, '_apg_withdrawal_name', true );
 		$order_ref      = get_post_meta( $post_id, '_apg_withdrawal_order', true );
 
+		/*
+		 * Como el acuse de recibo, el aviso va al correo de facturación del
+		 * pedido y no al que se escribió en el formulario: quien tiene la
+		 * sesión iniciada no confirma ese correo, y con él podía hacer que la
+		 * tienda escribiese a una dirección cualquiera en su nombre.
+		 */
+		$wc_order_id = absint( get_post_meta( $post_id, '_apg_withdrawal_wc_order_id', true ) );
+		$wc_order    = apg_withdrawal_get_order( $wc_order_id ? $wc_order_id : $order_ref );
+		$billing     = ( $wc_order && is_callable( array( $wc_order, 'get_billing_email' ) ) ) ? (string) $wc_order->get_billing_email() : '';
+		if ( '' !== $billing && is_email( $billing ) ) {
+			$customer_email = $billing;
+		}
+
 		if ( $customer_email && function_exists( 'WC' ) && WC()->mailer() ) {
 			$emails = WC()->mailer()->get_emails();
 

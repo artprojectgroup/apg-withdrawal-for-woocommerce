@@ -2,7 +2,7 @@
 /*
 Plugin Name: APG Withdrawal for WooCommerce
 Requires Plugins: woocommerce
-Version: 0.10.1
+Version: 0.10.2
 Plugin URI: https://wordpress.org/plugins/apg-withdrawal-for-woocommerce/
 Description: Add to WooCommerce an online withdrawal workflow compliant with EU requirements.
 Author URI: https://artprojectgroup.es/
@@ -24,7 +24,7 @@ Domain Path: /languages
 defined( 'ABSPATH' ) || exit;
 
 define( 'apg_withdrawal_DIRECCION', plugin_basename( __FILE__ ) );
-define( 'apg_withdrawal_VERSION', '0.10.1' );
+define( 'apg_withdrawal_VERSION', '0.10.2' );
 define( 'apg_withdrawal_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
 add_filter(
@@ -145,6 +145,7 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || is_network_only_plugin
 			include_once __DIR__ . '/includes/clases/rest.php';
 			include_once __DIR__ . '/includes/clases/reembolso.php';
 			include_once __DIR__ . '/includes/clases/terminacion.php';
+			include_once __DIR__ . '/includes/clases/limpieza-notas.php';
 		}
 
 		/**

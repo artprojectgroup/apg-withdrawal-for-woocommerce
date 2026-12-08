@@ -4,7 +4,7 @@ Donate link: https://artprojectgroup.com/shop/donation
 Tags: withdrawal, right of withdrawal, woocommerce, refund, consumer rights
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 0.10.1
+Stable tag: 0.10.2
 Requires PHP: 7.4
 WC requires at least: 7.0
 WC tested up to: 11.3.1
@@ -136,6 +136,10 @@ The plugin does not delete withdrawal request records automatically. As a genera
 6. Edit withdrawal screen with full request details and status history.
 
 == Changelog ==
+= 0.10.2 =
+* Order notes with customer details saved before 0.10.0 are cleaned once, in the background, so they no longer show the customer's markup.
+* Status change emails go to the order billing email, like the acknowledgement of receipt, and not to the address typed in the form.
+
 = 0.10.1 =
 * The files of the plugin are loaded by their full path: WP-CLI run from the folder of another plugin no longer breaks the website.
 

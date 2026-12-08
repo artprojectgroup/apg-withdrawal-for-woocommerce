@@ -8,6 +8,7 @@
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 delete_transient( 'apg_withdrawal_plugin' );
+wp_clear_scheduled_hook( 'apg_withdrawal_limpia_notas' );
 
 $apg_withdrawal_settings = get_option( 'apg_withdrawal_settings', array() );
 
@@ -24,9 +25,12 @@ $apg_withdrawal_post_ids = get_posts(
 	)
 );
 
-foreach ( $apg_withdrawal_post_ids as $post_id ) {
-	wp_delete_post( absint( $post_id ), true );
+foreach ( $apg_withdrawal_post_ids as $apg_withdrawal_post_id ) {
+	wp_delete_post( absint( $apg_withdrawal_post_id ), true );
 }
 
 delete_option( 'apg_withdrawal_settings' );
 delete_option( 'apg_withdrawal_migrated_to_0_5' );
+delete_option( 'apg_withdrawal_notas_limpias' );
+delete_option( 'apg_withdrawal_notas_cursor' );
+delete_option( 'apg_withdrawal_notas_cambiadas' );
