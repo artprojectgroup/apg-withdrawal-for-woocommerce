@@ -695,8 +695,14 @@ function apg_withdrawal_maybe_create_page() {
 	);
 
 	if ( ! is_wp_error( $page_id ) && $page_id ) {
-		$settings['page_id'] = strval( $page_id );
-		update_option( 'apg_withdrawal_settings', $settings );
+		/* Sólo la página. Guardar aquí el array con los valores por defecto ya
+		resueltos escribía en la base de datos, el día de la activación, cosas
+		que nadie había elegido: entre ellas la dirección de administración,
+		que quedaba congelada como si la hubiese escrito el comerciante. */
+		$guardadas               = get_option( 'apg_withdrawal_settings', array() );
+		$guardadas               = is_array( $guardadas ) ? $guardadas : array();
+		$guardadas['page_id']    = strval( $page_id );
+		update_option( 'apg_withdrawal_settings', $guardadas );
 	}
 }
 

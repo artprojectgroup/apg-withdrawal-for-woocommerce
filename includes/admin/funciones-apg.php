@@ -243,7 +243,7 @@ function apg_withdrawal_requiere_wc() {
  */
 function apg_withdrawal_get_settings() {
 	$defaults = array(
-		'notification_email' => get_option( 'admin_email' ),
+		'notification_email' => '',
 		'merchant_phone'     => '',
 		'page_id'            => '0',
 		'create_page'        => '1',
@@ -285,6 +285,23 @@ function apg_withdrawal_get_settings() {
 	);
 
 	return wp_parse_args( get_option( 'apg_withdrawal_settings', array() ), $defaults );
+}
+
+/**
+ * Returns the address the shop's own notifications go to.
+ *
+ * Empty means nobody has chosen one, so the administration address answers,
+ * read at send time. The default used to be resolved to `admin_email` and
+ * written into the settings on activation, which froze on that day's value:
+ * changing the address under Settings -> General moved nothing afterwards.
+ *
+ * @return string Notification address, never empty on a sane installation.
+ */
+function apg_withdrawal_get_notification_email() {
+	$settings = apg_withdrawal_get_settings();
+	$address  = isset( $settings['notification_email'] ) ? (string) $settings['notification_email'] : '';
+
+	return is_email( $address ) ? $address : (string) get_option( 'admin_email' );
 }
 
 /**

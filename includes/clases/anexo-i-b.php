@@ -16,7 +16,8 @@
  *   - Store name        → `blogname` option (= site title)
  *   - Store address     → WooCommerce `woocommerce_store_*` options
  *   - Merchant email    → WooCommerce `woocommerce_email_from_address` if set,
- *                         falling back to the plugin's `notification_email`
+ *                         falling back to the plugin's notification address,
+ *                         which is the administration one when nobody set it
  *   - Merchant phone    → plugin setting `merchant_phone` (optional; if empty
  *                         the phone line is omitted from the form)
  *
@@ -49,7 +50,7 @@ function apg_withdrawal_get_merchant_data_for_model_form() {
 
 	$store_email = get_option( 'woocommerce_email_from_address', '' );
 	if ( empty( $store_email ) ) {
-		$store_email = isset( $settings['notification_email'] ) ? $settings['notification_email'] : '';
+		$store_email = function_exists( 'apg_withdrawal_get_notification_email' ) ? apg_withdrawal_get_notification_email() : '';
 	}
 
 	$raw_country  = (string) get_option( 'woocommerce_default_country', '' );

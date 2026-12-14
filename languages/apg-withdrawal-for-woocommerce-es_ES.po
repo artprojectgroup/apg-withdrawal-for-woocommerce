@@ -687,12 +687,8 @@ msgid "Notification email"
 msgstr "Correo electrónico de notificación"
 
 #: includes/clases/class-apg-withdrawal-help.php:127
-msgid ""
-"the address that gets a copy of every request. Leave it empty and the one on "
-"the store goes."
-msgstr ""
-"la dirección que recibe una copia de cada solicitud. Déjala vacía y se usa "
-"la de la tienda."
+msgid "the address that gets a copy of every request. Leave it empty and the administration address goes, the one under Settings → General. The new request notification can also be addressed from WooCommerce → Settings → Emails, and what is set there comes first."
+msgstr "la dirección que recibe una copia de cada solicitud. Déjala vacía y se usa la de administración, la de Ajustes → Generales. El aviso de solicitud nueva también se puede dirigir desde WooCommerce → Ajustes → Correos electrónicos, y lo que pongas allí manda."
 
 #: includes/clases/class-apg-withdrawal-help.php:128 includes/formulario.php:40
 msgid "Merchant phone (optional)"
@@ -2522,3 +2518,20 @@ msgstr "Nuevo estado"
 #: templates/emails/plain/apg-withdrawal-admin.php:48
 msgid "View withdrawal request"
 msgstr "Ver solicitud de desistimiento"
+
+#: includes/clases/emails/class-apg-withdrawal-email-admin.php:84
+msgid "Recipient(s)"
+msgstr "Destinatario(s)"
+
+#: includes/clases/emails/class-apg-withdrawal-email-admin.php:88
+msgid "Enter recipients (comma separated) for this email. Leave empty to use the address set under WooCommerce → Withdrawal, currently %s."
+msgstr "Introduce los destinatarios (separados por comas) de este correo electrónico. Déjalo vacío para usar la dirección de WooCommerce → Desistimiento, que ahora es %s."
+
+#: includes/formulario.php:42
+msgid "Address the shop's own notifications go to. Leave it empty to use the administration address (%1$s), which then follows any change made under Settings → General. The new request notification can also be addressed from %2$s, and what is set there takes precedence over this field."
+msgstr "Dirección a la que van los avisos de la tienda. Déjalo vacío para usar la dirección de administración (%1$s), que a partir de entonces sigue lo que cambies en Ajustes → Generales. El aviso de solicitud nueva también se puede dirigir desde %2$s, y lo que pongas allí manda sobre este campo."
+
+#: includes/formulario.php:44
+msgid "WooCommerce → Settings → Emails"
+msgstr "WooCommerce → Ajustes → Correos electrónicos"
+

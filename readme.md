@@ -8,7 +8,7 @@ Tags: withdrawal, right of withdrawal, woocommerce, refund, consumer rights
 Requires at least: 6.0
 
 Tested up to: 7.2
-Stable tag: 0.10.2
+Stable tag: 0.11.0
 
 Requires PHP: 7.4
 
@@ -136,6 +136,10 @@ El plugin no elimina automáticamente las solicitudes de desistimiento registrad
 **APG Desistimiento para WooCommerce** es un plugin gratuito. **Art Project Group** no proporciona soporte técnico gratuito, pero ofrece un servicio de [soporte técnico](https://artprojectgroup.es/tienda/soporte-tecnico) de pago para instalación y configuración.
 
 ## Changelog
+### 0.11.0
+* El aviso de solicitud nueva ya se puede dirigir desde WooCommerce → Ajustes → Correos electrónicos, y lo que se ponga allí manda sobre el ajuste del plugin.
+* La dirección de los avisos deja de quedarse fijada al activar el plugin: vacía, sigue a la de administración de Ajustes → Generales.
+
 ### 0.10.2
 * Las notas de pedido con los detalles del cliente guardadas antes de la 0.10.0 se limpian una vez, en segundo plano, para que ya no muestren el marcado del cliente.
 * Los correos de cambio de estado van al correo de facturación del pedido, como el acuse de recibo, y no a la dirección escrita en el formulario.

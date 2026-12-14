@@ -32,7 +32,25 @@ $tab = 1;
 						<?php esc_html_e( 'Notification email', 'apg-withdrawal-for-woocommerce' ); ?>
 					</label>
 				</th>
-				<td class="forminp"><input id="apg_withdrawal_settings[notification_email]" name="apg_withdrawal_settings[notification_email]" type="email" value="<?php echo esc_attr( $apg_withdrawal_settings['notification_email'] ); ?>" tabindex="<?php echo esc_attr( $tab ); $tab++; ?>" /></td>
+				<td class="forminp">
+					<input id="apg_withdrawal_settings[notification_email]" name="apg_withdrawal_settings[notification_email]" type="email" value="<?php echo esc_attr( $apg_withdrawal_settings['notification_email'] ); ?>" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>" tabindex="<?php echo esc_attr( $tab ); $tab++; ?>" />
+					<p class="description">
+					<?php
+					echo wp_kses(
+						sprintf(
+							/* translators: 1: administration email address, 2: link to the WooCommerce email settings screen. */
+							esc_html__( 'Address the shop\'s own notifications go to. Leave it empty to use the administration address (%1$s), which then follows any change made under Settings → General. The new request notification can also be addressed from %2$s, and what is set there takes precedence over this field.', 'apg-withdrawal-for-woocommerce' ),
+							'<code>' . esc_html( get_option( 'admin_email' ) ) . '</code>',
+							'<a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=email&section=apg_withdrawal_admin' ) ) . '">' . esc_html__( 'WooCommerce → Settings → Emails', 'apg-withdrawal-for-woocommerce' ) . '</a>'
+						),
+						array(
+							'code' => array(),
+							'a'    => array( 'href' => true ),
+						)
+					);
+					?>
+					</p>
+				</td>
 			</tr>
 			<tr valign="top">
 				<th scope="row" class="titledesc">

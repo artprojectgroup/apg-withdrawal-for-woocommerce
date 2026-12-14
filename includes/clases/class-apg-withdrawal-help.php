@@ -124,7 +124,7 @@ class APG_Withdrawal_Help {
 				'title' => __( 'The store and the form', 'apg-withdrawal-for-woocommerce' ),
 				'items' => array(
 					__( 'Who receives the withdrawal declarations and where the customer writes them. These are the data that end up in the printable Annex I.B form, the model the law requires you to make available.', 'apg-withdrawal-for-woocommerce' ),
-					__( 'Notification email', 'apg-withdrawal-for-woocommerce' )       => __( 'the address that gets a copy of every request. Leave it empty and the one on the store goes.', 'apg-withdrawal-for-woocommerce' ),
+					__( 'Notification email', 'apg-withdrawal-for-woocommerce' )       => __( 'the address that gets a copy of every request. Leave it empty and the administration address goes, the one under Settings → General. The new request notification can also be addressed from WooCommerce → Settings → Emails, and what is set there comes first.', 'apg-withdrawal-for-woocommerce' ),
 					__( 'Merchant phone (optional)', 'apg-withdrawal-for-woocommerce' ) => __( 'shown next to the name, the address and the email of the store in the Annex I.B form. Empty, the phone line is left out.', 'apg-withdrawal-for-woocommerce' ),
 					__( 'Withdrawal page', 'apg-withdrawal-for-woocommerce' )          => __( 'the page where the form shortcode is published. The plugin creates it on activation, and this is where you point it somewhere else if you move it.', 'apg-withdrawal-for-woocommerce' ),
 					__( 'Confirmation button text', 'apg-withdrawal-for-woocommerce' ) => __( 'what the button says at the end of the form, the one that registers the declaration.', 'apg-withdrawal-for-woocommerce' ),

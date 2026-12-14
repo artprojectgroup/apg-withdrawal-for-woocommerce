@@ -15,6 +15,17 @@ if ( ! class_exists( 'APG_Withdrawal_Email_Admin', false ) ) :
 		public $data = array();
 
 		/**
+		 * Recipient typed on the WooCommerce email settings screen, empty when nobody typed one.
+		 *
+		 * Kept apart because `WC_Settings_API::get_option()` called with a fallback
+		 * writes that fallback into `$this->settings`, so asking it afterwards can
+		 * no longer tell a chosen address from a defaulted one.
+		 *
+		 * @var string
+		 */
+		protected $configured_recipient = '';
+
+		/**
 		 * Sets up email ID, templates, and placeholders and resolves the recipient address.
 		 */
 		public function __construct() {
@@ -32,9 +43,71 @@ if ( ! class_exists( 'APG_Withdrawal_Email_Admin', false ) ) :
 
 			parent::__construct();
 
-			$settings       = function_exists( 'apg_withdrawal_get_settings' ) ? apg_withdrawal_get_settings() : array();
-			$plugin_email   = isset( $settings['notification_email'] ) && is_email( $settings['notification_email'] ) ? $settings['notification_email'] : get_option( 'admin_email' );
-			$this->recipient = $this->get_option( 'recipient', $plugin_email );
+			/* Sin segundo argumento, para que no se escriba el respaldo encima. */
+			$escrito                    = $this->get_option( 'recipient' );
+			$this->configured_recipient = is_string( $escrito ) ? trim( $escrito ) : '';
+			$this->recipient            = '' !== $this->configured_recipient ? $this->configured_recipient : $this->default_recipient();
+		}
+
+		/**
+		 * Returns the address this notification falls back to.
+		 *
+		 * The plugin's own setting, and the administration address when it is
+		 * empty. Guarded because the class is built by WooCommerce's mailer,
+		 * which can run before the plugin's functions are in memory.
+		 *
+		 * @return string Fallback recipient address.
+		 */
+		private function default_recipient() {
+			if ( function_exists( 'apg_withdrawal_get_notification_email' ) ) {
+				return apg_withdrawal_get_notification_email();
+			}
+
+			return (string) get_option( 'admin_email' );
+		}
+
+		/**
+		 * Declares the settings fields, adding the recipient to the ones `WC_Email` brings.
+		 *
+		 * `WC_Email::init_form_fields()` does not declare `recipient`: every class
+		 * that writes to the shop adds it itself. Without it this notification
+		 * read an address nobody could write, and the screen where a shop expects
+		 * to set it had no field. The parent's fields are kept and the recipient
+		 * is placed right after `enabled`, where WooCommerce puts it.
+		 *
+		 * @return void
+		 */
+		public function init_form_fields() {
+			parent::init_form_fields();
+
+			$recipient = array(
+				'title'       => __( 'Recipient(s)', 'apg-withdrawal-for-woocommerce' ),
+				'type'        => 'text',
+				'description' => sprintf(
+					/* translators: %s: address the notification goes to when this field is empty. */
+					__( 'Enter recipients (comma separated) for this email. Leave empty to use the address set under WooCommerce → Withdrawal, currently %s.', 'apg-withdrawal-for-woocommerce' ),
+					'<code>' . esc_html( $this->default_recipient() ) . '</code>'
+				),
+				'placeholder' => $this->default_recipient(),
+				'default'     => '',
+				'desc_tip'    => true,
+			);
+
+			$campos = array();
+			foreach ( $this->form_fields as $clave => $campo ) {
+				$campos[ $clave ] = $campo;
+
+				if ( 'enabled' === $clave ) {
+					$campos['recipient'] = $recipient;
+				}
+			}
+
+			/* Si algún día `WC_Email` dejara de traer `enabled`, el campo se añade igual. */
+			if ( ! isset( $campos['recipient'] ) ) {
+				$campos['recipient'] = $recipient;
+			}
+
+			$this->form_fields = $campos;
 		}
 
 		/**
@@ -85,7 +158,11 @@ if ( ! class_exists( 'APG_Withdrawal_Email_Admin', false ) ) :
 				'details'        => sanitize_textarea_field( $details ),
 			);
 
-			if ( $notification_email && is_email( $notification_email ) ) {
+			/* El destinatario del ajuste llega como respaldo, no como orden: lo
+			que el comerciante haya escrito en WooCommerce -> Ajustes -> Correos
+			manda sobre él. Antes era al revés, así que ese campo no servía
+			de nada ni cuando existía. */
+			if ( '' === $this->configured_recipient && $notification_email && is_email( $notification_email ) ) {
 				$this->recipient = $notification_email;
 			}
 
