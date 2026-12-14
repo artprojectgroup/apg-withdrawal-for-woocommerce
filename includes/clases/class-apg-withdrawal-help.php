@@ -128,7 +128,11 @@ class APG_Withdrawal_Help {
 					__( 'Merchant phone (optional)', 'apg-withdrawal-for-woocommerce' ) => __( 'shown next to the name, the address and the email of the store in the Annex I.B form. Empty, the phone line is left out.', 'apg-withdrawal-for-woocommerce' ),
 					__( 'Withdrawal page', 'apg-withdrawal-for-woocommerce' )          => __( 'the page where the form shortcode is published. The plugin creates it on activation, and this is where you point it somewhere else if you move it.', 'apg-withdrawal-for-woocommerce' ),
 					__( 'Confirmation button text', 'apg-withdrawal-for-woocommerce' ) => __( 'what the button says at the end of the form, the one that registers the declaration.', 'apg-withdrawal-for-woocommerce' ),
-					__( 'Jurisdiction', 'apg-withdrawal-for-woocommerce' )             => __( 'which law is cited to the customer on the confirmation screen. Spain has not transposed Directive (EU) 2023/2673 yet, so both options apply the same requirements today; the Spanish one also cites the TRLGDCU.', 'apg-withdrawal-for-woocommerce' ),
+					__( 'Jurisdiction', 'apg-withdrawal-for-woocommerce' )             => sprintf(
+						/* translators: %s: date Article 106 bis TRLGDCU takes effect, in the store's date format. */
+						__( 'which law is cited to the customer on the confirmation screen. The European Union option cites Directive 2011/83/EU; the Spanish one cites the TRLGDCU and, from %s, its Article 106 bis on the online withdrawal function. Both apply the same requirements.', 'apg-withdrawal-for-woocommerce' ),
+						apg_withdrawal_es_online_function_date()
+					),
 				),
 			),
 

@@ -117,7 +117,15 @@ $tab = 1;
 						<option value="<?php echo esc_attr( $apg_jurisdiction_code ); ?>" <?php selected( isset( $apg_withdrawal_settings['jurisdiction'] ) ? $apg_withdrawal_settings['jurisdiction'] : 'EU', $apg_jurisdiction_code ); ?>><?php echo esc_html( $apg_jurisdiction_label ); ?></option>
 						<?php endforeach; ?>
 					</select>
-					<p class="description"><?php esc_html_e( 'Decides which statutory reference is shown to the customer on the confirmation screen. Spain has not transposed Directive (EU) 2023/2673 yet, so both options currently apply the same requirements; the Spanish option additionally cites the TRLGDCU and is where any national extras will be switched on once they reach the BOE.', 'apg-withdrawal-for-woocommerce' ); ?></p>
+					<p class="description">
+						<?php
+						printf(
+							/* translators: %s: date Article 106 bis TRLGDCU takes effect, in the store's date format. */
+							esc_html__( 'Decides which statutory reference is shown to the customer on the confirmation screen. The European Union option cites Directive 2011/83/EU; the Spanish one cites the TRLGDCU and, from %s, its Article 106 bis on the online withdrawal function. Both apply the same requirements, and the Spanish option is where any national extra gets switched on.', 'apg-withdrawal-for-woocommerce' ),
+							esc_html( apg_withdrawal_es_online_function_date() )
+						);
+						?>
+					</p>
 				</td>
 			</tr>
 				<tr valign="top">

@@ -8,7 +8,7 @@ Tags: withdrawal, right of withdrawal, woocommerce, refund, consumer rights
 Requires at least: 6.0
 
 Tested up to: 7.2
-Stable tag: 0.11.0
+Stable tag: 0.12.0
 
 Requires PHP: 7.4
 
@@ -103,7 +103,7 @@ Ubicaciones recomendadas habituales:
 * Los correos transaccionales de pedido en proceso / completado (el plugin ya inyecta el enlace ahí automáticamente vía `woocommerce_email_after_order_table`, salvo en los pedidos cuyos productos están todos excluidos del derecho de desistimiento).
 
 ### ¿Qué pasa si mi tienda no ofrece la función de desistimiento?
-El artículo 11 bis de la Directiva 2011/83/UE se aplica en toda la UE desde el 19 de junio de 2026, con independencia de que cada Estado miembro lo haya transpuesto. España no lo había hecho en la fecha de esta versión —la Comisión Europea emitió un dictamen motivado contra España en junio de 2026—, pero la obligación se aplica por efecto directo y el incumplimiento se sanciona por el régimen general del TRLGDCU, cuyas multas llegan a 100.000 € en infracciones leves, 1.000.000 € en las graves y 4.000.000 € (o el 4 % del volumen de negocio en España, si esta cifra es superior) en las muy graves. Consulta el régimen aplicable en tu país: esta nota es informativa y no constituye asesoramiento jurídico.
+El artículo 11 bis de la Directiva 2011/83/UE, añadido por la Directiva (UE) 2023/2673, se aplica desde el 19 de junio de 2026, y cada Estado miembro lo lleva a su propia ley. España lo hizo con el artículo 106 bis del TRLGDCU, añadido por el Real Decreto-ley 44/2026, de 24 de noviembre (BOE-A-2026-24702), con efectos de 25 de enero de 2027, y que describe el mismo procedimiento que hace este plugin: una función directa e intuitiva, etiquetada «desistir del contrato aquí», la declaración en línea, una confirmación etiquetada sólo «confirmar desistimiento» y un acuse de recibo en soporte duradero sin demora indebida. La misma reforma modifica el artículo 97.1.j) del TRLGDCU, que desde esa fecha obliga además a informar al consumidor de la disponibilidad y la ubicación de la función. La negativa u obstrucción al ejercicio del derecho de desistimiento es infracción del artículo 47.s) del TRLGDCU, calificada de grave por el 48.2.b). Consulta el régimen aplicable en tu país, y el estado de la norma el día que leas esto: esta nota es informativa y no constituye asesoramiento jurídico.
 
 ### ¿Puedo pedirle al cliente una cuenta bancaria?
 Sí, en *WooCommerce → Desistimiento → Gestión de solicitudes → Cuenta para el reembolso (IBAN)*, como campo opcional o como campo obligatorio. Viene desactivado. El número se valida con los dígitos de control internacionales (ISO 7064 MOD-97-10) antes de aceptarse, se guarda junto a la solicitud, se incluye en el exportador de privacidad y el borrador de datos personales lo elimina por completo. Actívalo solo si realmente no puedes reembolsar por el medio de pago original.
@@ -136,6 +136,11 @@ El plugin no elimina automáticamente las solicitudes de desistimiento registrad
 **APG Desistimiento para WooCommerce** es un plugin gratuito. **Art Project Group** no proporciona soporte técnico gratuito, pero ofrece un servicio de [soporte técnico](https://artprojectgroup.es/tienda/soporte-tecnico) de pago para instalación y configuración.
 
 ## Changelog
+### 0.12.0
+* La referencia legal que ve el cliente español cita ya el artículo 106 bis del TRLGDCU y cambia sola el 25 de enero de 2027, el día en que la norma surte efectos, sin necesidad de publicar una versión.
+* Las notas legales dejan de afirmar que la Directiva se aplica por efecto directo y de dar cuantías de multas.
+* Nuevo filtro `apg_withdrawal_es_online_function_in_force` y nueva constante `apg_withdrawal_ES_ONLINE_FUNCTION_DATE` para adelantar o retrasar ese cambio de texto.
+
 ### 0.11.0
 * El aviso de solicitud nueva ya se puede dirigir desde WooCommerce → Ajustes → Correos electrónicos, y lo que se ponga allí manda sobre el ajuste del plugin.
 * La dirección de los avisos deja de quedarse fijada al activar el plugin: vacía, sigue a la de administración de Ajustes → Generales.

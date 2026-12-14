@@ -500,12 +500,14 @@ function apg_withdrawal_sanitize_button_text( $value ) {
  * consumer and is the single extension point where a national transposition can
  * add requirements on top of the EU baseline without re-architecting the plugin.
  *
- * At the time of writing Spain has NOT transposed Directive (EU) 2023/2673 —
- * the Commission issued a reasoned opinion in June 2026 — so `ES` behaves
- * exactly like `EU` except for the statutory reference shown to the consumer.
- * When the transposing instrument reaches the BOE, the extra requirements go
- * behind `apg_withdrawal_jurisdiction_supports()` rather than being scattered
- * across the codebase.
+ * Spain transposed Directive (EU) 2023/2673 with Article 106 bis TRLGDCU,
+ * added by Royal Decree-Law 44/2026 of 24 November (BOE-A-2026-24702) with
+ * effect from 25 January 2027. That provision describes the same procedure the
+ * plugin already implements, so `ES` still behaves exactly like `EU` except for
+ * the statutory reference shown to the consumer, which cites the article from
+ * the day it takes effect. Any national extra goes behind
+ * `apg_withdrawal_jurisdiction_supports()` rather than being scattered across
+ * the codebase.
  *
  * @return string Jurisdiction code, currently `EU` or `ES`.
  */
@@ -542,8 +544,8 @@ function apg_withdrawal_get_jurisdictions() {
 /**
  * Reports whether the active jurisdiction requires a given extra behaviour on
  * top of the EU baseline. Every jurisdiction-specific branch in the plugin must
- * go through this function so the Spanish transposition can be switched on in a
- * single place once it is published in the BOE.
+ * go through this function, so a requirement a national transposition adds on
+ * top of the Directive is switched on in a single place.
  *
  * Known features:
  *   - `statutory_reference` — supported by every jurisdiction; the wording of
@@ -574,8 +576,58 @@ function apg_withdrawal_jurisdiction_supports( $feature ) {
 }
 
 /**
+ * Reports whether Article 106 bis TRLGDCU is already in force, by comparing the
+ * store's own date with the date the provision takes effect.
+ *
+ * Only the wording of the statutory reference depends on this: neither the
+ * withdrawal period nor the handling of a request looks at it, so a store whose
+ * clock is wrong cites the article a day early or a day late and nothing else
+ * changes.
+ *
+ * @return bool True from 25 January 2027 on, in the store's own time zone.
+ */
+function apg_withdrawal_es_online_function_in_force() {
+	$today = (string) wp_date( 'Y-m-d' );
+
+	/* Both sides are ISO dates, so a plain string comparison orders them right. */
+	$in_force = ( '' !== $today && $today >= apg_withdrawal_ES_ONLINE_FUNCTION_DATE );
+
+	/**
+	 * Filters whether the Spanish online withdrawal function is treated as
+	 * being in force. For a store that has to word the reference differently,
+	 * or that wants the final wording before the provision takes effect.
+	 *
+	 * @param bool   $in_force Resolved from the store's date.
+	 * @param string $date     Date the provision takes effect, as `Y-m-d`.
+	 */
+	return (bool) apply_filters( 'apg_withdrawal_es_online_function_in_force', $in_force, apg_withdrawal_ES_ONLINE_FUNCTION_DATE );
+}
+
+/**
+ * Returns the date Article 106 bis TRLGDCU takes effect, formatted the way the
+ * store formats dates, so the one date the wording depends on is written in a
+ * single place.
+ *
+ * The timestamp is built at noon UTC on purpose: WordPress runs PHP in UTC, and
+ * noon leaves the date unchanged in every time zone a European store can be in,
+ * which a midnight timestamp would not.
+ *
+ * @return string Localised date.
+ */
+function apg_withdrawal_es_online_function_date() {
+	return (string) wp_date(
+		(string) get_option( 'date_format' ),
+		strtotime( apg_withdrawal_ES_ONLINE_FUNCTION_DATE . ' 12:00:00' )
+	);
+}
+
+/**
  * Returns the statutory reference shown to the consumer on the confirmation
  * screen and in the acknowledgement email, worded for the active jurisdiction.
+ *
+ * The Spanish wording changes on its own the day Article 106 bis TRLGDCU takes
+ * effect: until then it announces the date, from then on it cites the article
+ * as law in force. Nothing has to be released for that to happen.
  *
  * @return string Translated reference, or empty string when the feature is off.
  */
@@ -585,10 +637,18 @@ function apg_withdrawal_get_statutory_reference() {
 	}
 
 	if ( 'ES' === apg_withdrawal_get_jurisdiction() ) {
-		return __( 'This request is governed by Articles 102 to 108 of Royal Legislative Decree 1/2007 (TRLGDCU) and by Article 11a of Directive 2011/83/EU, added by Directive (EU) 2023/2673, which applies directly from 19 June 2026.', 'apg-withdrawal-for-woocommerce' );
+		if ( apg_withdrawal_es_online_function_in_force() ) {
+			return __( 'This request is governed by Articles 102 to 108 of Royal Legislative Decree 1/2007 (TRLGDCU), and by Article 106 bis of that same text, which governs the online withdrawal function and transposes Article 11a of Directive 2011/83/EU.', 'apg-withdrawal-for-woocommerce' );
+		}
+
+		return sprintf(
+			/* translators: %s: date Article 106 bis TRLGDCU takes effect, in the store's date format. */
+			__( 'This request is governed by Articles 102 to 108 of Royal Legislative Decree 1/2007 (TRLGDCU). The online withdrawal function is governed by Article 106 bis of that same text, added by Royal Decree-Law 44/2026, which takes effect on %s.', 'apg-withdrawal-for-woocommerce' ),
+			apg_withdrawal_es_online_function_date()
+		);
 	}
 
-	return __( 'This request is governed by Directive 2011/83/EU on consumer rights, as amended by Directive (EU) 2023/2673, whose Article 11a has applied since 19 June 2026.', 'apg-withdrawal-for-woocommerce' );
+	return __( 'This request is governed by the national law transposing Directive 2011/83/EU on consumer rights and, in particular, its Article 11a on the online withdrawal function, added by Directive (EU) 2023/2673 and applicable since 19 June 2026.', 'apg-withdrawal-for-woocommerce' );
 }
 
 /**

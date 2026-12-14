@@ -2,7 +2,7 @@
 /*
 Plugin Name: APG Withdrawal for WooCommerce
 Requires Plugins: woocommerce
-Version: 0.11.0
+Version: 0.12.0
 Plugin URI: https://wordpress.org/plugins/apg-withdrawal-for-woocommerce/
 Description: Add to WooCommerce an online withdrawal workflow compliant with EU requirements.
 Author URI: https://artprojectgroup.es/
@@ -24,8 +24,23 @@ Domain Path: /languages
 defined( 'ABSPATH' ) || exit;
 
 define( 'apg_withdrawal_DIRECCION', plugin_basename( __FILE__ ) );
-define( 'apg_withdrawal_VERSION', '0.11.0' );
+define( 'apg_withdrawal_VERSION', '0.12.0' );
 define( 'apg_withdrawal_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+
+/*
+ * Date Article 106 bis TRLGDCU takes effect, the provision that governs the
+ * online withdrawal function in Spain. The footnote of the consolidated text in
+ * the BOE reads «Se añade, con efectos de 25 de enero de 2027, por la
+ * disposición final 4.5 del Real Decreto-ley 44/2026, de 24 de noviembre»
+ * (BOE-A-2026-24702, published on 25 November 2026).
+ *
+ * It lives here, and only here, so the statutory reference shown to the
+ * consumer changes on its own on that date, without a release. Overridable from
+ * wp-config.php for a store that needs to word it differently.
+ */
+if ( ! defined( 'apg_withdrawal_ES_ONLINE_FUNCTION_DATE' ) ) {
+	define( 'apg_withdrawal_ES_ONLINE_FUNCTION_DATE', '2027-01-25' );
+}
 
 add_filter(
 	'lang_dir_for_domain',
